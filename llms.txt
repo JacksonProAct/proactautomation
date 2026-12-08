@@ -1,0 +1,37 @@
+# ProAct Automation
+
+> Industrial electrical and automation contractor based on the Gold Coast, Queensland, Australia. One licensed specialist does both the electrical work and the PLC, HMI, SCADA and drives programming, so clients deal with one contractor instead of two. Main focus: food and beverage / FMCG production lines and process plants.
+
+## Key facts
+
+- Business name: ProAct Automation (legal entity: ProAct Automation Pty Ltd ATF ProAct Trust, ABN 79 967 749 932)
+- Licence: Queensland Electrical Contractor Licence 1513222
+- Founder: Jackson Price
+- Based in: Parkwood, Gold Coast QLD 4214
+- Service area: Gold Coast, Brisbane, Logan, Ipswich and South East Queensland, and Northern NSW
+- Phone: 0481 583 220
+- Email: info@proactautomation.com.au
+- Website: https://proactautomation.com.au/
+- LinkedIn: https://www.linkedin.com/company/proactautomation
+
+## Services
+
+- SCADA and data: Ignition, FactoryTalk, Citect
+- PLC upgrades: obsolete platforms moved to current hardware
+- New builds: panel, code, commissioning and documentation
+- Vision and inspection: fill, cap, label and date code verification
+- Line optimisation: faster changeovers, fewer stops
+- Diagnostics: intermittent faults found and fixed at cause
+- Industrial electrical: licensed contracting, switchboards, motor control
+
+## Platforms
+
+Siemens (S7, TIA Portal), Rockwell / Allen-Bradley (Studio 5000, FactoryTalk), Schneider Electric, Citect SCADA, Ignition, Beckhoff, B&R, ABB, Danfoss, Festo, Omron, SICK, ifm, Pepperl+Fuchs, Pilz, AS-Interface, IO-Link. Line equipment including Krones and Kosme.
+
+## Industries
+
+Food and beverage production: filling and capping, packaging and palletising, bakery, dairy, CIP and process. Other manufacturing and process plants.
+
+## Not to be confused with
+
+Proactive Automation (proactiveautomation.com.au) is a separate, unrelated business.

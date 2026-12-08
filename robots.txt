@@ -1,0 +1,6 @@
+# ProAct Automation - proactautomation.com.au
+# Search engines and AI assistants are welcome to read this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://proactautomation.com.au/sitemap.xml

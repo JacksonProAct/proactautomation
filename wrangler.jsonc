@@ -2,6 +2,16 @@
   "name": "proactautomation",
   "compatibility_date": "2026-08-10",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "not_found_handling": "404-page"
+  },
+  // Only serve the site on our own domain. The *.workers.dev copy is switched off
+  // so search engines don't index a duplicate. preview_urls is left unset so PR
+  // preview builds keep their existing setting.
+  "workers_dev": false,
+  // Custom domains live here so an automatic deploy from main can't drop them.
+  "routes": [
+    { "pattern": "proactautomation.com.au", "custom_domain": true },
+    { "pattern": "www.proactautomation.com.au", "custom_domain": true }
+  ]
 }

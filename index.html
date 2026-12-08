@@ -2,11 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProAct Automation | Industrial Automation &amp; Controls, South East QLD</title>
-<meta name="description" content="Industrial automation and controls. SCADA, PLC upgrades, vision, new builds and licensed electrical work. Strongest in food and beverage. Gold Coast and South East Queensland.">
+<title>ProAct Automation | Industrial Automation &amp; Electrical, Gold Coast</title>
+<meta name="description" content="Licensed industrial electrical plus PLC, SCADA and drives programming from one contractor. Food and beverage focus. Gold Coast, Brisbane and Northern NSW.">
+<link rel="canonical" href="https://proactautomation.com.au/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProAct Automation">
+<meta property="og:title" content="ProAct Automation | Industrial Automation &amp; Electrical, Gold Coast">
+<meta property="og:description" content="Licensed industrial electrical plus PLC, SCADA and drives programming from one contractor. Food and beverage focus. Gold Coast, Brisbane and Northern NSW.">
+<meta property="og:url" content="https://proactautomation.com.au/">
+<meta property="og:image" content="https://proactautomation.com.au/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Electrician",
+  "@id": "https://proactautomation.com.au/#business",
+  "name": "ProAct Automation",
+  "legalName": "ProAct Automation Pty Ltd",
+  "url": "https://proactautomation.com.au/",
+  "logo": "https://proactautomation.com.au/proact-logo.png",
+  "image": "https://proactautomation.com.au/og-image.jpg",
+  "description": "Industrial electrical and automation contractor. One licensed specialist does both the electrical work and the PLC, HMI, SCADA and drives programming, with a focus on food and beverage production lines.",
+  "email": "info@proactautomation.com.au",
+  "telephone": "+61481583220",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Parkwood",
+    "addressRegion": "QLD",
+    "postalCode": "4214",
+    "addressCountry": "AU"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Gold Coast"},
+    {"@type": "City", "name": "Brisbane"},
+    {"@type": "City", "name": "Logan"},
+    {"@type": "City", "name": "Ipswich"},
+    {"@type": "AdministrativeArea", "name": "South East Queensland"},
+    {"@type": "AdministrativeArea", "name": "Northern Rivers, New South Wales"}
+  ],
+  "founder": {"@type": "Person", "name": "Jackson Price"},
+  "identifier": [
+    {"@type": "PropertyValue", "propertyID": "QLD Electrical Contractor Licence", "value": "1513222"},
+    {"@type": "PropertyValue", "propertyID": "ABN", "value": "79 967 749 932"}
+  ],
+  "knowsAbout": ["PLC programming", "SCADA", "HMI", "Variable speed drives", "Industrial electrical", "Machine vision", "Food and beverage manufacturing", "Siemens TIA Portal", "Rockwell Studio 5000", "FactoryTalk", "Citect SCADA", "Ignition SCADA"],
+  "sameAs": ["https://www.linkedin.com/company/proactautomation"]
+}
+</script>
 <meta name="theme-color" content="#0B111E">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" as="image" href="proact-logo-640.webp" type="image/webp">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,13 +289,13 @@
     font-size:0.76rem;color:var(--body);
   }
 
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1);}
-  .reveal.in{opacity:1;transform:none;}
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1);}
+  .js .reveal.in{opacity:1;transform:none;}
   .reveal.d1{transition-delay:.07s;}
   .reveal.d2{transition-delay:.14s;}
   .reveal.d3{transition-delay:.21s;}
   @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
+    .js .reveal{opacity:1;transform:none;transition:none;}
     html{scroll-behavior:auto;}
     .cap:hover,.rcard:hover{transform:none;}
   }
@@ -255,17 +306,18 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-logo" aria-label="ProAct Automation home">
-      <img src="proact-logo.png" alt="ProAct Automation">
+      <img src="proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
     </a>
     <a href="#contact" class="nav-cta">Get in touch</a>
   </div>
 </header>
 
+<main>
 <!-- HERO -->
 <section class="hero center" id="top">
   <div class="wrap">
     <div class="hero-logo reveal">
-      <img src="proact-logo.png" alt="ProAct Automation" width="900" height="540">
+      <img src="proact-logo-640.webp" alt="ProAct Automation" width="640" height="384" fetchpriority="high">
     </div>
     <h1 class="display reveal d1">We build the systems your plant runs on &mdash; <span class="g">fully automated.</span></h1>
     <p class="sub reveal d2">Industrial electrical and automation under one vendor. Designed, programmed, installed and certified by the same specialists.</p>
@@ -407,18 +459,21 @@
         <span class="rtag">Phone</span>
         <h3>Speak with us</h3>
         <p>When a conversation is faster than typing.</p>
-        <a class="ract" href="tel:+61481583220">Call us</a>
+        <a class="ract" href="tel:+61481583220">0481 583 220</a>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-logo"><img src="proact-logo.png" alt="ProAct Automation"></div>
+      <div class="foot-logo"><img src="proact-logo-640.webp" alt="ProAct Automation" width="640" height="384" loading="lazy"></div>
       <div class="foot-legal">
-        Industrial automation &amp; controls &middot; Gold Coast, QLD<br>
+        Industrial automation &amp; electrical &middot; Gold Coast, QLD<br>
+        <a href="tel:+61481583220">0481 583 220</a> &middot; <a href="mailto:info@proactautomation.com.au">info@proactautomation.com.au</a><br>
         ProAct Automation Pty Ltd ATF ProAct Trust<br>
         ABN 79 967 749 932 &middot; ACN 696 964 511<br>
         Electrical Contractor Licence 1513222
@@ -426,7 +481,7 @@
     </div>
     <div class="foot-bottom">
       <span>&copy; <span id="year"></span> ProAct Automation</span>
-      <span>South East Queensland</span>
+      <span>Servicing the Gold Coast, Brisbane, Logan, Ipswich and Northern NSW</span>
     </div>
   </div>
 </footer>
