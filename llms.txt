@@ -1,6 +1,6 @@
 # ProAct Automation
 
-> Industrial electrical and automation contractor based on the Gold Coast, Queensland, Australia. One licensed specialist does both the electrical work and the PLC, HMI, SCADA and drives programming, so clients deal with one contractor instead of two. Main focus: food and beverage / FMCG production lines and process plants.
+> Industrial electrical and automation contractor based on the Gold Coast, Queensland, Australia. One licensed contractor handles both the electrical work and the PLC, HMI, SCADA and drives programming, so clients deal with one contractor instead of two. Main focus: food and beverage / FMCG production lines and process plants.
 
 ## Key facts
 

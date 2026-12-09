@@ -31,7 +31,7 @@ BUSINESS = {
     "url": SITE + "/",
     "logo": SITE + "/proact-logo.png",
     "image": SITE + "/og-image.jpg",
-    "description": "Industrial electrical and automation contractor based on the Northern Gold Coast. One licensed specialist does both the electrical work and the PLC, HMI, SCADA and drives programming, with a focus on food and beverage production lines.",
+    "description": "Industrial electrical and automation contractor based on the Northern Gold Coast. One licensed contractor handles both the electrical work and the PLC, HMI, SCADA and drives programming, with a focus on food and beverage production lines.",
     "slogan": "One contractor from code to switchboard.",
     "email": "info@proactautomation.com.au",
     "telephone": "+61481583220",
@@ -81,7 +81,7 @@ DETAIL = [
      "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
      ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"]),
     ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
-     "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same person who programs the line.",
+     "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same contractor that programs the line.",
      ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
 ]
 
@@ -238,9 +238,9 @@ founder_strip = '''<section class="founder-strip">
   <div class="wrap fs-inner">
     <img class="reveal" src="/jackson-price.webp" alt="Jackson Price, founder of ProAct Automation" width="800" height="800" loading="lazy">
     <div>
-      <span class="kicker reveal">Who you&rsquo;ll deal with</span>
-      <p class="fs-quote reveal d1">The person you talk to is the person who wires the panel and <span class="g">writes the code.</span></p>
-      <a class="textlink reveal d2" href="/about/">About Jackson and ProAct &rarr;</a>
+      <span class="kicker reveal">Who&rsquo;s behind ProAct</span>
+      <p class="fs-quote reveal d1">Electrical and automation under one roof, so nothing gets lost between <span class="g">the panel and the code.</span></p>
+      <a class="textlink reveal d2" href="/about/">About ProAct Automation &rarr;</a>
     </div>
   </div>
 </section>
@@ -283,7 +283,7 @@ services_body += '''<section class="tinted">
         <span class="kicker reveal">How a job runs</span>
         <h2 class="h2 reveal d1">Every stage, <span class="g">one contractor.</span></h2>
       </div>
-      <p class="lead reveal d2">No hand-offs between an integrator and an electrician. The same person carries the job from the first look to handover.</p>
+      <p class="lead reveal d2">No hand-offs between an integrator and an electrician. One company carries the job from the first look to handover, with one point of contact the whole way.</p>
     </div>
 ''' + part('steps').replace('margin-top:56px', '') + '''  </div>
 </section>
@@ -325,7 +325,7 @@ page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisb
 
 # ---------------------------------------------------------------- ABOUT
 about = phero('About', 'One contractor for', 'both sides of the job.',
-              'Licensed industrial electrical and automation, done by the same person from the first look to handover.', 'About')
+              'Licensed industrial electrical and automation from one company, from the first look to handover.', 'About')
 about += part('founder') + part('why') + '''<section class="tinted">
   <div class="wrap">
     <div class="facts">
