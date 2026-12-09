@@ -10,6 +10,8 @@
 - Based in: Parkwood, Gold Coast QLD 4214
 - Service area: Gold Coast, Brisbane, Logan, Ipswich and South East Queensland, and Northern NSW
 - Phone: 0481 583 220
+- Hours: Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).
+- Insurance: $10 million public and products liability
 - Email: info@proactautomation.com.au
 - Website: https://proactautomation.com.au/
 - LinkedIn: https://www.linkedin.com/company/proactautomation
@@ -26,7 +28,7 @@
 
 ## Platforms
 
-Siemens (S7, TIA Portal), Rockwell / Allen-Bradley (Studio 5000, FactoryTalk), Schneider Electric, Citect SCADA, Ignition, Beckhoff, B&R, ABB, Danfoss, Festo, Omron, SICK, ifm, Pepperl+Fuchs, Pilz, AS-Interface, IO-Link. Line equipment including Krones and Kosme.
+Siemens (S7, TIA Portal), Rockwell / Allen-Bradley (Studio 5000, FactoryTalk), Schneider Electric, Citect SCADA, Ignition, Beckhoff (TwinCAT), B&R, Omron, ABB, Danfoss, Nidec Control Techniques, Festo, Omron, SICK, ifm, Pepperl+Fuchs, Pilz, AS-Interface, IO-Link. Networks: PROFINET, EtherNet/IP. Line equipment including Krones, Kosme, Tetra Pak, Alfa Laval and Sidel.
 
 ## Industries
 
