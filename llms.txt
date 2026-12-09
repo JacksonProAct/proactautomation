@@ -44,6 +44,7 @@ Proactive Automation (proactiveautomation.com.au) is a separate, unrelated busin
 
 - Home: https://proactautomation.com.au/
 - Services: https://proactautomation.com.au/services/
+- Parts supply: https://proactautomation.com.au/parts/
 - Food and beverage: https://proactautomation.com.au/food-beverage/
 - About: https://proactautomation.com.au/about/
 - FAQ: https://proactautomation.com.au/faq/

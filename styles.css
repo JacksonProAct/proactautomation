@@ -525,3 +525,17 @@ html.menu-lock,html.menu-lock body{overflow:hidden;}
 .hp-foot:hover{background:rgba(84,169,220,.16);}
 .demo-sec{padding:96px 0;border-top:1px solid var(--hair-dark);}
 .demo-sec .h2{margin-bottom:18px;} .demo-sec .lead{margin:0 0 14px;} .demo-sec .actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+/* parts page */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.split2 .h2{margin-bottom:18px;} .split2 p{color:var(--body);margin-bottom:14px;}
+@media (max-width:900px){.split2{grid-template-columns:1fr;gap:48px;}}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;}
+.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);}
+.ticks svg{width:20px;height:20px;flex:none;color:var(--blue);margin-top:2px;}
+.how.four{grid-template-columns:repeat(4,1fr);}
+@media (max-width:1060px){.how.four{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.how.four{grid-template-columns:1fr;}}
+.tinted .fine{text-align:left;margin-top:0;}
+.phero .hero-meta{display:flex;flex-wrap:wrap;margin-top:28px;}
+.phero .hero-meta span{display:inline-flex;align-items:center;}
+.cta-band .actions{flex-wrap:wrap;}

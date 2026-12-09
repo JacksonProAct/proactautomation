@@ -58,7 +58,7 @@ SERVICES = [
     ("optimisation", "Line optimisation"), ("industrial-electrical", "Industrial electrical contracting"),
     ("parts-supply", "Automation parts supply, including obsolete parts"), ("diagnostics", "Fault finding and diagnostics")]
 
-NAV = [("/services/", "Services"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
+NAV = [("/services/", "Services"), ("/parts/", "Parts"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
 
 
 DETAIL = [
@@ -94,7 +94,7 @@ DETAIL = [
 
 def header(path):
     chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    mega = ''.join('<a href="/services/#%s"><b>%s</b><span>%s</span></a>' % (d[0], d[1], d[2]) for d in DETAIL) + '<a href="/food-beverage/"><b>Food &amp; beverage lines</b><span>Built around hygiene, changeovers and traceability.</span></a>'
+    mega = ''.join('<a href="%s"><b>%s</b><span>%s</span></a>' % ('/parts/' if d[0] == 'parts-supply' else '/services/#' + d[0], d[1], d[2]) for d in DETAIL) + '<a href="/food-beverage/"><b>Food &amp; beverage lines</b><span>Built around hygiene, changeovers and traceability.</span></a>'
     items = []
     for u, t in NAV:
         cur = ' aria-current="page"' if path == u else ''
@@ -271,6 +271,9 @@ for i, (k, h, tag, p, items) in enumerate(DETAIL):
     <ul>{li}</ul>
   </article>
 '''.format(k=k, n=i + 1, h=h, tag=tag, p=p, li=''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
+    if k == 'parts-supply':
+        rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
+                            '<a class="btn" href="/parts/">See parts supply <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
 services_body = phero('Services', 'Industrial automation and electrical,', 'start to finish.',
                       'PLC, SCADA, drives, vision and licensed industrial electrical for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW.', 'Services')
 services_body += '''<section class="tinted">
@@ -328,6 +331,128 @@ fb_page += part('linedemo') + fb_body + '''<section>
 page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisbane | ProAct Automation',
      'New lines, upgrades, PLC, vision and licensed electrical for food and beverage production lines in South East Queensland and Northern NSW. Filling, capping, labelling, inspection and palletising.',
      fb_page, crumb='Food &amp; beverage', scripts=('/line-demo.js',))
+
+# ---------------------------------------------------------------- PARTS
+MAIL_PARTS = 'mailto:info@proactautomation.com.au?subject=Parts%20enquiry'
+parts_page = '''<section class="phero dark">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Parts</span></nav>
+    <span class="kicker reveal">Automation parts supply</span>
+    <h1 class="reveal d1">Any automation part, <span class="g">quoted and delivered.</span></h1>
+    <p class="lead reveal d2">PLCs, HMIs, drives, sensors and everything in between, current or obsolete. Tell us the part you need and we&rsquo;ll get a competitive quote back to you quickly, then get it to you. If you want, we can pre-program it for your application too.</p>
+    <div class="actions reveal d3"><a href="/contact/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+    <div class="hero-meta reveal d3">
+      <span><svg><use href="#i-check"/></svg>Current and obsolete parts</span>
+      <span><svg><use href="#i-check"/></svg>Quick turnaround on quotes and supply</span>
+      <span><svg><use href="#i-check"/></svg>Optional pre-programming for your application</span>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">What we supply</span>
+        <h2 class="h2 reveal d1">If it&rsquo;s on the panel or the machine, <span class="g">we can quote it.</span></h2>
+      </div>
+      <p class="lead reveal d2">One supplier for the whole bill of materials, from a single replacement sensor to every part for a new panel.</p>
+    </div>
+    <div class="jobs">
+      <div class="job reveal"><h3>PLCs and I/O</h3><p>CPUs, I/O cards, comms modules, remote I/O, racks and memory cards.</p></div>
+      <div class="job reveal d1"><h3>HMIs and industrial PCs</h3><p>Operator panels, touch screens, panel PCs and SCADA hardware.</p></div>
+      <div class="job reveal d2"><h3>Drives and motion</h3><p>VSDs, servo drives and motors, soft starters, encoders and gearboxes.</p></div>
+      <div class="job reveal"><h3>Sensors and instrumentation</h3><p>Proximity, photoelectric and ultrasonic sensors, plus pressure, temperature, flow and level instruments.</p></div>
+      <div class="job reveal d1"><h3>Safety</h3><p>Safety relays and controllers, light curtains, interlock switches, e-stops and safety PLCs.</p></div>
+      <div class="job reveal d2"><h3>Networking and comms</h3><p>Industrial switches, gateways, PROFINET, EtherNet/IP and IO-Link gear, cables and connectors.</p></div>
+      <div class="job reveal"><h3>Power and control</h3><p>Power supplies, contactors, overloads, circuit breakers, relays and terminals.</p></div>
+      <div class="job reveal d1"><h3>Vision and identification</h3><p>Inspection cameras, barcode and code readers, lighting and mounting.</p></div>
+      <div class="job reveal d2"><h3>Spares and full kits</h3><p>Critical spares for your line, or every part for a new panel or machine, supplied together.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tinted">
+  <div class="wrap split2">
+    <div>
+      <span class="kicker reveal">Obsolete and hard to find</span>
+      <h2 class="h2 reveal d1">Discontinued doesn&rsquo;t mean <span class="g">unavailable.</span></h2>
+      <p class="reveal d2">Old Siemens S5 and S7-300/400 hardware, Allen-Bradley PLC-5 and SLC 500, legacy drives and HMIs: plenty of lines still run on them, and when one fails you need a replacement now. We track down obsolete parts and tell you plainly what you&rsquo;re getting (new, surplus or refurbished) before you order.</p>
+      <p class="reveal d2">Where a part is getting hard to find, we&rsquo;ll also give you a modern replacement option and what it would take to swap over, so you&rsquo;re not stuck next time.</p>
+    </div>
+    <div>
+      <span class="kicker reveal">Pre-programming, if you want it</span>
+      <h2 class="h2 reveal d1">Close to <span class="g">plug and play.</span></h2>
+      <p class="reveal d2">Because we program these systems every day, we can set the part up for your application before it ships. It arrives ready to fit instead of needing someone on site with a laptop.</p>
+      <ul class="ticks reveal d2">
+        <li><svg><use href="#i-check"/></svg>PLC programs loaded and firmware matched to your system</li>
+        <li><svg><use href="#i-check"/></svg>HMI projects loaded and checked</li>
+        <li><svg><use href="#i-check"/></svg>Drive parameters set for your motor and application</li>
+        <li><svg><use href="#i-check"/></svg>IP addresses and network settings configured</li>
+        <li><svg><use href="#i-check"/></svg>Install and commissioning on site available too</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">How it works</span>
+        <h2 class="h2 reveal d1">From part number <span class="g">to delivered.</span></h2>
+      </div>
+      <p class="lead reveal d2">No account to set up and no minimum order.</p>
+    </div>
+    <div class="how four">
+      <div class="how-card reveal"><h3>Tell us what you need</h3><p>Send the part number, a photo of the label, or just tell us what it does and what it&rsquo;s connected to.</p></div>
+      <div class="how-card reveal d1"><h3>Get a quote, fast</h3><p>Price, availability and lead time, and the condition for obsolete parts, so you can decide straight away.</p></div>
+      <div class="how-card reveal d2"><h3>Pre-programmed, if you want</h3><p>We can load and configure it for your application before it leaves us.</p></div>
+      <div class="how-card last reveal d3"><h3>Delivered to you</h3><p>Sent to your site, ready to fit. We can install and commission it too if you need a hand.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tinted">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">Brands</span>
+        <h2 class="h2 reveal d1">The brands on <span class="g">your line.</span></h2>
+      </div>
+      <p class="lead reveal d2">Siemens, Allen-Bradley and Rockwell, Schneider Electric, Omron, ABB, Danfoss, Nidec Control Techniques, Beckhoff, B&amp;R, Festo, SICK, ifm, Pepperl+Fuchs, Pilz and plenty more. If it&rsquo;s not listed, ask.</p>
+    </div>
+    <p class="fine reveal">ProAct Automation is an independent supplier and is not an authorised distributor for every brand listed. Brand names and logos are trademarks of their respective owners.</p>
+  </div>
+</section>
+<section id="parts-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="kicker reveal">Parts questions</span>
+      <h2 class="h2 reveal d1">Good to <span class="g">know.</span></h2>
+      <p class="lead reveal d2">Got a part number in front of you? Call and read it out.</p>
+      <a class="btn btn-ghost reveal d3" href="tel:+61481583220"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+    </div>
+    <div class="reveal">
+      <details open><summary>Can you get obsolete parts?</summary><p>Usually, yes. We search for new old stock, surplus and refurbished parts, and we&rsquo;ll tell you exactly which one you&rsquo;re getting before you order. If it can&rsquo;t be found, or shouldn&rsquo;t be relied on, we&rsquo;ll give you an upgrade option instead.</p></details>
+      <details><summary>How quickly can you quote?</summary><p>Quickly. Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time as fast as we can, so a stopped line isn&rsquo;t left waiting on a quote.</p></details>
+      <details><summary>Do I have to use you for the install?</summary><p>No. Supply only is fine. If you&rsquo;d like it pre-programmed, installed or commissioned, we can do that too.</p></details>
+      <details><summary>What do you need from me to quote?</summary><p>The part number is best. A photo of the label, the machine it&rsquo;s on, or a description of what it does is usually enough to work it out.</p></details>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="reveal">Need a part? Send us the part number.</h2>
+      <p class="reveal d1">Request a quote online, call, or email the part number or a photo of the label.</p>
+    </div>
+    <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
+  </div>
+</section>
+'''
+page('/parts/', 'Automation Parts Supply | PLC, HMI, Drives &amp; Obsolete Parts | ProAct Automation',
+     'Any automation part quoted fast at competitive prices: PLCs, HMIs, drives, sensors, safety and networking, current or obsolete. Optional pre-programming for your application. Gold Coast, Brisbane, SEQ and Northern NSW.',
+     parts_page, crumb='Parts',
+     schema_extra=[{"@type": "Service", "@id": SITE + "/parts/#service", "name": "Automation parts supply", "url": SITE + "/parts/",
+                    "description": "Supply of current and obsolete automation parts (PLCs, HMIs, drives, I/O, sensors, safety and networking), with optional pre-programming for the customer's application.",
+                    "provider": {"@id": SITE + "/#business"}, "areaServed": ["Gold Coast", "Brisbane", "South East Queensland", "Northern NSW"]}])
 
 # ---------------------------------------------------------------- ABOUT
 about = phero('About', 'One contractor for', 'both sides of the job.',
