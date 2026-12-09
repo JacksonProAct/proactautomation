@@ -25,7 +25,7 @@
 - Vision and inspection: fill, cap, label and date code verification
 - Line optimisation: faster changeovers, fewer stops
 - Industrial electrical: licensed contracting, switchboards, MCCs, VSDs, machine wiring
-- Automation parts supply: PLCs, HMIs, drives, I/O, sensors, safety and networking, current and obsolete, at competitive prices; pre-programmed and configured before delivery so they are close to plug and play
+- Automation parts supply: PLCs, HMIs, drives, I/O, sensors, safety and networking, current and obsolete, at competitive prices with quick turnaround on quotes and supply; pre-programmed and configured before delivery so they are close to plug and play
 - Fault finding and diagnostics: intermittent faults found and fixed at cause
 
 ## Platforms
