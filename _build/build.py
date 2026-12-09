@@ -1,0 +1,497 @@
+#!/usr/bin/env python3
+"""Builds the ProAct Automation site pages from partials.
+
+Run from the repo root:  python3 _build/build.py
+Edit the partials or the page content below, then re-run and commit the output.
+This folder is excluded from the live site by .assetsignore.
+"""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PART = os.path.join(ROOT, '_build', 'partials')
+SITE = 'https://proactautomation.com.au'
+QUOTE_FORM = 'https://book.servicem8.com/request_service_booking?strVendorUUID=0d01a85b-b006-4ba6-b01d-2421ea84b3cb#019feb6a-5a67-7d99-9526-488c46361b2b'
+
+
+def part(name):
+    with open(os.path.join(PART, name + '.html')) as f:
+        h = f.read()
+    # links and assets work from any page depth
+    h = h.replace('href="#contact"', 'href="/contact/"').replace('href="#services"', 'href="/services/"')
+    h = h.replace('href="#food-beverage"', 'href="/food-beverage/"').replace('href="#faq"', 'href="/faq/"')
+    h = re.sub(r'src="(?!/|https?:|data:)', 'src="/', h)
+    return h
+
+
+BUSINESS = {
+    "@type": "Electrician",
+    "@id": SITE + "/#business",
+    "name": "ProAct Automation",
+    "legalName": "ProAct Automation Pty Ltd",
+    "url": SITE + "/",
+    "logo": SITE + "/proact-logo.png",
+    "image": SITE + "/og-image.jpg",
+    "description": "Industrial electrical and automation contractor based on the Northern Gold Coast. One licensed contractor handles both the electrical work and the PLC, HMI, SCADA and drives programming, with a focus on food and beverage production lines.",
+    "slogan": "One contractor from code to switchboard.",
+    "email": "info@proactautomation.com.au",
+    "telephone": "+61481583220",
+    "address": {"@type": "PostalAddress", "addressLocality": "Gold Coast", "addressRegion": "QLD", "addressCountry": "AU"},
+    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:00", "closes": "16:00"}],
+    "areaServed": [
+        {"@type": "City", "name": "Gold Coast"}, {"@type": "City", "name": "Brisbane"},
+        {"@type": "City", "name": "Logan"}, {"@type": "City", "name": "Ipswich"},
+        {"@type": "AdministrativeArea", "name": "South East Queensland"},
+        {"@type": "AdministrativeArea", "name": "Northern Rivers, New South Wales"}],
+    "founder": {"@type": "Person", "name": "Jackson Price", "image": SITE + "/jackson-price.webp"},
+    "identifier": [
+        {"@type": "PropertyValue", "propertyID": "QLD Electrical Contractor Licence", "value": "1513222"},
+        {"@type": "PropertyValue", "propertyID": "ABN", "value": "79 967 749 932"}],
+    "knowsAbout": ["PLC programming", "SCADA", "HMI", "Variable speed drives", "Industrial electrical", "Motor control centres",
+                   "Machine vision", "Date coding", "Food and beverage manufacturing", "Siemens TIA Portal", "Rockwell Studio 5000",
+                   "FactoryTalk", "Citect SCADA", "Ignition SCADA", "Beckhoff TwinCAT", "B&R Automation Studio"],
+    "sameAs": ["https://www.linkedin.com/company/proactautomation"],
+}
+
+SERVICES = [
+    ("new-builds", "New installs and line projects"), ("plc-upgrades", "Control system upgrades and PLC migrations"),
+    ("commissioning", "Commissioning"), ("scada", "SCADA and plant data"), ("vision-inspection", "Vision and inspection systems"),
+    ("optimisation", "Line optimisation"), ("industrial-electrical", "Industrial electrical contracting"),
+    ("parts-supply", "Automation parts supply, including obsolete parts"), ("diagnostics", "Fault finding and diagnostics")]
+
+NAV = [("/services/", "Services"), ("/parts/", "Parts"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
+
+
+DETAIL = [
+    ("new-builds", "New installs &amp; projects", "From the first sketch to a line running product.",
+     "New lines, machine installs, line extensions and plant modifications. Control panels, code, installation and commissioning delivered by one contractor, so the drawings and the code stay in step.",
+     ["Control philosophy and functional descriptions", "Switchboards, control panels and MCCs", "PLC, HMI and drives programming", "Installation, testing and commissioning on your product", "Full handover pack: drawings, backups and manuals"]),
+    ("plc-upgrades", "Control system upgrades", "Obsolete hardware, without losing how the line runs.",
+     "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
+     ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
+    ("commissioning", "Commissioning", "Started up properly, handed over properly.",
+     "Commissioning of new and modified machines, lines and control systems, including imported machines and equipment supplied by OEMs and other integrators. The electrical and the code are checked by the same contractor, so problems get fixed on the spot instead of passed between trades.",
+     ["I/O and loop checks against the drawings", "Functional and safety function testing", "Running up on product with your operators", "Imported and OEM machines connected and tested by a licensed electrical contractor", "Punch lists closed out and drawings updated to as-built"]),
+    ("scada", "SCADA &amp; data", "See what your line is actually doing.",
+     "New SCADA and HMI systems, or tidying up the one you&rsquo;ve got. Downtime, rate loss and alarms captured in a way operators and managers will actually use.",
+     ["Ignition, FactoryTalk View and Citect SCADA", "HMI screen design that operators can read at a glance", "Downtime, OEE and production reporting", "Alarm rationalisation and historian setup", "Connecting PLCs, drives and field devices into one view"]),
+    ("vision-inspection", "Vision &amp; inspection", "Catch the bad one before it leaves the building.",
+     "Fill level, cap, label and date code checks tied back into the line control, with reject systems that actually reject what they should.",
+     ["Fill level and cap presence checks", "Label and date code verification", "Reject systems that confirm the reject", "Results logged against batch and shift", "Integration with the PLC and SCADA"]),
+    ("optimisation", "Line optimisation", "More out of the line you already own.",
+     "Faster changeovers, fewer nuisance stops and better speed matching between machines, usually without buying new equipment.",
+     ["Changeover and recipe handling", "Speed matching and buffering between machines", "Nuisance stops found and removed", "Start-up and run-out sequences sorted", "Before and after numbers so you can see the gain"]),
+    ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
+     "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same contractor that programs the line.",
+     ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
+    ("parts-supply", "Automation parts supply", "Any automation part, with optional pre-programming for your application.",
+     "PLCs, HMIs, drives, I/O, sensors, safety gear, networking, power supplies and spares, for current and obsolete platforms. Send us the part number and we&rsquo;ll track it down and get a competitive quote back to you quickly, with fast supply once it&rsquo;s ordered. If you want, we can also pre-program and configure it for your application before it ships, so it&rsquo;s as close to plug and play as possible when it arrives.",
+     ["PLCs, HMIs, drives, I/O, sensors, safety and networking", "Current and hard-to-find obsolete parts", "Optional pre-programming for your application: PLC code, HMI projects, drive parameters, network settings", "Siemens, Allen-Bradley, Schneider, Omron and more", "Quick turnaround on quotes and supply", "Send a part number or a photo of the label", "Critical spares lists, and upgrade options for discontinued parts"]),
+    ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
+     "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
+     ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"])
+]
+
+
+def header(path):
+    chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    mega = ''.join('<a href="%s"><b>%s</b><span>%s</span></a>' % ('/parts/' if d[0] == 'parts-supply' else '/services/#' + d[0], d[1], d[2]) for d in DETAIL) + '<a href="/food-beverage/"><b>Food &amp; beverage lines</b><span>Built around hygiene, changeovers and traceability.</span></a>'
+    items = []
+    for u, t in NAV:
+        cur = ' aria-current="page"' if path == u else ''
+        if u == '/services/':
+            items.append('<div class="nav-item has-mega"><a href="%s"%s class="nl">%s%s</a>'
+                         '<div class="mega" role="group" aria-label="Services"><div class="mega-grid">%s</div>'
+                         '<div class="mega-foot"><span>Not sure what you need?</span><a href="/contact/">Tell us the problem &rarr;</a></div></div></div>'
+                         % (u, cur, t, chev, mega))
+        else:
+            items.append('<a href="%s"%s class="nl">%s</a>' % (u, cur, t))
+    links = ''.join(items)
+    return '''<header class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="ProAct Automation home">
+      <img class="logo-c" src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+      <img class="logo-w" src="/proact-logo-white-240.webp" alt="" width="240" height="144" aria-hidden="true">
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Main">%s
+      <div class="nav-mob">
+        <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+        <a href="/contact/" class="btn">Request a quote <span class="arr">&rarr;</span></a>
+        <p>Mon&ndash;Fri 6am&ndash;4pm &middot; after-hours breakdowns available</p>
+      </div>
+    </nav>
+    <a class="nav-phone" href="tel:+61481583220" aria-label="Call 0481 583 220"><svg><use href="#i-phone"/></svg><span>0481 583 220</span></a>
+    <a href="/contact/" class="nav-cta">Request a quote</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+  </div>
+</header>''' % links
+
+
+ICONS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="m8 12.5 2.6 2.5L16 9.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+</svg>'''
+
+
+def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
+    url = SITE + path
+    graph = [BUSINESS] if path == '/' else [{"@type": "Electrician", "@id": SITE + "/#business", "name": "ProAct Automation", "url": SITE + "/", "telephone": "+61481583220"}]
+    page_node = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+                 "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "ProAct Automation"},
+                 "about": {"@id": SITE + "/#business"}, "inLanguage": "en-AU"}
+    graph.append(page_node)
+    if crumb:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]})
+    graph.extend(schema_extra)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
+    js = ''.join('<script src="%s" defer></script>\n' % s for s in ('/site.js',) + tuple(scripts))
+    html = '''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProAct Automation">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{site}/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{ld}
+</script>
+<meta name="theme-color" content="#0B111E">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" as="image" href="/proact-logo-240.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{icons}
+{header}
+
+<main id="main">
+{body}
+</main>
+
+{footer}
+{js}</body>
+</html>
+'''.format(title=title, desc=desc, url=url, site=SITE, ld=ld, icons=ICONS, header=header(path), body=body,
+           footer=part('footer'), js=js)
+    out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    import hashlib
+    for a in ('styles.css', 'site.js', 'line-demo.js'):
+        h = hashlib.md5(open(a, 'rb').read()).hexdigest()[:8]
+        html = html.replace('"/%s"' % a, '"/%s?v=%s"' % (a, h))
+    with open(out, 'w') as f:
+        f.write(html)
+    return path
+
+
+def phero(kicker, h1, g, lead, crumb):
+    return '''<section class="phero dark">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{crumb}</span></nav>
+    <span class="kicker reveal">{kicker}</span>
+    <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
+    <p class="lead reveal d2">{lead}</p>
+    <div class="actions reveal d3"><a href="/contact/" class="btn">Request a quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+  </div>
+</section>
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, crumb=crumb)
+
+
+CTA = '''<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="reveal">Got a project, an upgrade or a line that needs work?</h2>
+      <p class="reveal d1">Send the details or call. Don&rsquo;t know who to call? Call us, we&rsquo;ll figure it out.</p>
+    </div>
+    <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+  </div>
+</section>
+'''
+
+# ---------------------------------------------------------------- HOME
+home_services = part('services').replace('From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code.</p>',
+    'From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code. <a class="textlink" href="/services/">See every service &rarr;</a></p>')
+fb = part('fb')
+fb_teaser = fb[:fb.index('    <div class="constraints">')] + '''    <div class="fb-foot reveal">
+      <p>Hygiene, changeovers, traceability and downtime: we know what matters on a food line.</p>
+      <a href="/food-beverage/" class="btn">Food &amp; beverage work <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+'''
+founder_strip = '''<section class="founder-strip">
+  <div class="wrap fs-inner">
+    <img class="reveal" src="/jackson-price.webp" alt="Jackson Price, founder of ProAct Automation" width="800" height="800" loading="lazy">
+    <div>
+      <span class="kicker reveal">Who&rsquo;s behind ProAct</span>
+      <p class="fs-quote reveal d1">Electrical and automation under one roof, so nothing gets lost between <span class="g">the panel and the code.</span></p>
+      <a class="textlink reveal d2" href="/about/">About ProAct Automation &rarr;</a>
+    </div>
+  </div>
+</section>
+'''
+page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold Coast &amp; Brisbane',
+     'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
+     part('hero') + part('trust') + part('why') + home_services + fb_teaser + part('platforms') + part('statement') + founder_strip + part('how') + part('contact'),
+     schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
+     )
+
+# ---------------------------------------------------------------- SERVICES
+rows = ''
+for i, (k, h, tag, p, items) in enumerate(DETAIL):
+    rows += '''  <article class="sdetail reveal" id="{k}">
+    <div>
+      <span class="snum">{n:02d}</span>
+      <h2>{h}</h2>
+      <p class="stag">{tag}</p>
+      <p>{p}</p>
+      <a class="btn" href="/contact/">Talk to us about this <span class="arr">&rarr;</span></a>
+    </div>
+    <ul>{li}</ul>
+  </article>
+'''.format(k=k, n=i + 1, h=h, tag=tag, p=p, li=''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
+    if k == 'parts-supply':
+        rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
+                            '<a class="btn" href="/parts/">See parts supply <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
+services_body = phero('Services', 'Industrial automation and electrical,', 'start to finish.',
+                      'PLC, SCADA, drives, vision and licensed industrial electrical for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW.', 'Services')
+services_body += '''<section class="tinted">
+  <div class="wrap">
+    <div class="jump reveal"><span>Jump to:</span>''' + ''.join('<a href="#%s">%s</a>' % (k, h) for k, h, *_ in DETAIL) + '''</div>
+''' + rows + '''    <div class="callout reveal">
+      <div><b>Line down?</b><span>Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).</span></div>
+      <a href="tel:+61481583220"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">How a job runs</span>
+        <h2 class="h2 reveal d1">Every stage, <span class="g">one contractor.</span></h2>
+      </div>
+      <p class="lead reveal d2">No hand-offs between an integrator and an electrician. One company carries the job from the first look to handover, with one point of contact the whole way.</p>
+    </div>
+''' + part('steps').replace('margin-top:56px', '') + '''  </div>
+</section>
+''' + CTA
+page('/services/', 'Services | PLC, SCADA &amp; Industrial Electrical | ProAct Automation',
+     'New installs and line projects, control system upgrades, commissioning, SCADA, vision, licensed industrial electrical, automation parts supply (including obsolete parts) and fault finding. Gold Coast, Brisbane, SEQ and Northern NSW.',
+     services_body, crumb='Services',
+     schema_extra=[{"@type": "Service", "@id": SITE + "/services/#" + k, "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"},
+                    "areaServed": ["Gold Coast", "Brisbane", "South East Queensland", "Northern NSW"]} for k, n in SERVICES])
+
+# ---------------------------------------------------------------- FOOD & BEV
+fb_page = phero('Food &amp; beverage', 'Automation and electrical for', 'food and beverage lines.',
+                'Years on high-speed FMCG lines. Filling, capping, labelling, date coding, inspection, packing and palletising, plus the process and CIP side upstream.', 'Food &amp; beverage')
+fb_body = fb.replace('<h2 class="h2 reveal d1">Food and beverage <span class="g">production.</span></h2>', '<h2 class="h2 reveal d1">The whole line, <span class="g">end to end.</span></h2>')
+fb_body = fb_body.replace('<span class="kicker reveal">Where we\'re strongest</span>', '<span class="kicker reveal">Where we&rsquo;re strongest</span>')
+fb_page += part('linedemo') + fb_body + '''<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">What we do for food and beverage plants</span>
+        <h2 class="h2 reveal d1">New lines, upgrades <span class="g">and everything after.</span></h2>
+      </div>
+      <p class="lead reveal d2">From new lines and machine installs to upgrades and modifications on lines that are already running. If it isn&rsquo;t on this list, call anyway.</p>
+    </div>
+    <div class="jobs">
+      <div class="job reveal"><h3>New lines and machine installs</h3><p>Fillers, cappers, labellers, conveyors and packers installed, wired, programmed and commissioned on your product.</p></div>
+      <div class="job reveal d1"><h3>Line extensions and modifications</h3><p>New machines, conveyors and panels added to running lines without breaking what already works.</p></div>
+      <div class="job reveal d2"><h3>Control system upgrades</h3><p>Obsolete PLCs, HMIs and drives moved to current platforms, with cutovers planned around your shutdowns.</p></div>
+      <div class="job reveal"><h3>Vision and traceability</h3><p>Fill, cap, label and date code inspection with rejects that confirm, tied into batch and shift data.</p></div>
+      <div class="job reveal d1"><h3>Changeovers and recipes</h3><p>Product changes handled by recipe, not by an operator with a spanner and a notebook.</p></div>
+      <div class="job reveal d2"><h3>Support for the lines you run</h3><p>Breakdowns, intermittent faults and old machines with no drawings, brought back under control and documented.</p></div>
+    </div>
+  </div>
+</section>
+''' + CTA
+page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisbane | ProAct Automation',
+     'New lines, upgrades, PLC, vision and licensed electrical for food and beverage production lines in South East Queensland and Northern NSW. Filling, capping, labelling, inspection and palletising.',
+     fb_page, crumb='Food &amp; beverage', scripts=('/line-demo.js',))
+
+# ---------------------------------------------------------------- PARTS
+MAIL_PARTS = 'mailto:info@proactautomation.com.au?subject=Parts%20enquiry'
+parts_page = '''<section class="phero dark">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Parts</span></nav>
+    <span class="kicker reveal">Automation parts supply</span>
+    <h1 class="reveal d1">Any automation part, <span class="g">quoted and delivered.</span></h1>
+    <p class="lead reveal d2">PLCs, HMIs, drives, sensors and everything in between, current or obsolete. Tell us the part you need and we&rsquo;ll get a competitive quote back to you quickly, then get it to you. If you want, we can pre-program it for your application too.</p>
+    <div class="actions reveal d3"><a href="/contact/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+    <div class="hero-meta reveal d3">
+      <span><svg><use href="#i-check"/></svg>Current and obsolete parts</span>
+      <span><svg><use href="#i-check"/></svg>Quick turnaround on quotes and supply</span>
+      <span><svg><use href="#i-check"/></svg>Optional pre-programming for your application</span>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">What we supply</span>
+        <h2 class="h2 reveal d1">If it&rsquo;s on the panel or the machine, <span class="g">we can quote it.</span></h2>
+      </div>
+      <p class="lead reveal d2">One supplier for the whole bill of materials, from a single replacement sensor to every part for a new panel.</p>
+    </div>
+    <div class="jobs">
+      <div class="job reveal"><h3>PLCs and I/O</h3><p>CPUs, I/O cards, comms modules, remote I/O, racks and memory cards.</p></div>
+      <div class="job reveal d1"><h3>HMIs and industrial PCs</h3><p>Operator panels, touch screens, panel PCs and SCADA hardware.</p></div>
+      <div class="job reveal d2"><h3>Drives and motion</h3><p>VSDs, servo drives and motors, soft starters, encoders and gearboxes.</p></div>
+      <div class="job reveal"><h3>Sensors and instrumentation</h3><p>Proximity, photoelectric and ultrasonic sensors, plus pressure, temperature, flow and level instruments.</p></div>
+      <div class="job reveal d1"><h3>Safety</h3><p>Safety relays and controllers, light curtains, interlock switches, e-stops and safety PLCs.</p></div>
+      <div class="job reveal d2"><h3>Networking and comms</h3><p>Industrial switches, gateways, PROFINET, EtherNet/IP and IO-Link gear, cables and connectors.</p></div>
+      <div class="job reveal"><h3>Power and control</h3><p>Power supplies, contactors, overloads, circuit breakers, relays and terminals.</p></div>
+      <div class="job reveal d1"><h3>Vision and identification</h3><p>Inspection cameras, barcode and code readers, lighting and mounting.</p></div>
+      <div class="job reveal d2"><h3>Spares and full kits</h3><p>Critical spares for your line, or every part for a new panel or machine, supplied together.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tinted">
+  <div class="wrap split2">
+    <div>
+      <span class="kicker reveal">Obsolete and hard to find</span>
+      <h2 class="h2 reveal d1">Discontinued doesn&rsquo;t mean <span class="g">unavailable.</span></h2>
+      <p class="reveal d2">Old Siemens S5 and S7-300/400 hardware, Allen-Bradley PLC-5 and SLC 500, legacy drives and HMIs: plenty of lines still run on them, and when one fails you need a replacement now. We track down obsolete parts and tell you plainly what you&rsquo;re getting (new, surplus or refurbished) before you order.</p>
+      <p class="reveal d2">Where a part is getting hard to find, we&rsquo;ll also give you a modern replacement option and what it would take to swap over, so you&rsquo;re not stuck next time.</p>
+    </div>
+    <div>
+      <span class="kicker reveal">Pre-programming, if you want it</span>
+      <h2 class="h2 reveal d1">Close to <span class="g">plug and play.</span></h2>
+      <p class="reveal d2">Because we program these systems every day, we can set the part up for your application before it ships. It arrives ready to fit instead of needing someone on site with a laptop.</p>
+      <ul class="ticks reveal d2">
+        <li><svg><use href="#i-check"/></svg>PLC programs loaded and firmware matched to your system</li>
+        <li><svg><use href="#i-check"/></svg>HMI projects loaded and checked</li>
+        <li><svg><use href="#i-check"/></svg>Drive parameters set for your motor and application</li>
+        <li><svg><use href="#i-check"/></svg>IP addresses and network settings configured</li>
+        <li><svg><use href="#i-check"/></svg>Install and commissioning on site available too</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">How it works</span>
+        <h2 class="h2 reveal d1">From part number <span class="g">to delivered.</span></h2>
+      </div>
+      <p class="lead reveal d2">No account to set up and no minimum order.</p>
+    </div>
+    <div class="how four">
+      <div class="how-card reveal"><h3>Tell us what you need</h3><p>Send the part number, a photo of the label, or just tell us what it does and what it&rsquo;s connected to.</p></div>
+      <div class="how-card reveal d1"><h3>Get a quote, fast</h3><p>Price, availability and lead time, and the condition for obsolete parts, so you can decide straight away.</p></div>
+      <div class="how-card reveal d2"><h3>Pre-programmed, if you want</h3><p>We can load and configure it for your application before it leaves us.</p></div>
+      <div class="how-card last reveal d3"><h3>Delivered to you</h3><p>Sent to your site, ready to fit. We can install and commission it too if you need a hand.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tinted">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">Brands</span>
+        <h2 class="h2 reveal d1">The brands on <span class="g">your line.</span></h2>
+      </div>
+      <p class="lead reveal d2">Siemens, Allen-Bradley and Rockwell, Schneider Electric, Omron, ABB, Danfoss, Nidec Control Techniques, Beckhoff, B&amp;R, Festo, SICK, ifm, Pepperl+Fuchs, Pilz and plenty more. If it&rsquo;s not listed, ask.</p>
+    </div>
+    <p class="fine reveal">ProAct Automation is an independent supplier and is not an authorised distributor for every brand listed. Brand names and logos are trademarks of their respective owners.</p>
+  </div>
+</section>
+<section id="parts-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="kicker reveal">Parts questions</span>
+      <h2 class="h2 reveal d1">Good to <span class="g">know.</span></h2>
+      <p class="lead reveal d2">Got a part number in front of you? Call and read it out.</p>
+      <a class="btn btn-ghost reveal d3" href="tel:+61481583220"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+    </div>
+    <div class="reveal">
+      <details open><summary>Can you get obsolete parts?</summary><p>Usually, yes. We search for new old stock, surplus and refurbished parts, and we&rsquo;ll tell you exactly which one you&rsquo;re getting before you order. If it can&rsquo;t be found, or shouldn&rsquo;t be relied on, we&rsquo;ll give you an upgrade option instead.</p></details>
+      <details><summary>How quickly can you quote?</summary><p>Quickly. Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time as fast as we can, so a stopped line isn&rsquo;t left waiting on a quote.</p></details>
+      <details><summary>Do I have to use you for the install?</summary><p>No. Supply only is fine. If you&rsquo;d like it pre-programmed, installed or commissioned, we can do that too.</p></details>
+      <details><summary>What do you need from me to quote?</summary><p>The part number is best. A photo of the label, the machine it&rsquo;s on, or a description of what it does is usually enough to work it out.</p></details>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="reveal">Need a part? Send us the part number.</h2>
+      <p class="reveal d1">Request a quote online, call, or email the part number or a photo of the label.</p>
+    </div>
+    <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
+  </div>
+</section>
+'''
+page('/parts/', 'Automation Parts Supply | PLC, HMI, Drives &amp; Obsolete Parts | ProAct Automation',
+     'Any automation part quoted fast at competitive prices: PLCs, HMIs, drives, sensors, safety and networking, current or obsolete. Optional pre-programming for your application. Gold Coast, Brisbane, SEQ and Northern NSW.',
+     parts_page, crumb='Parts',
+     schema_extra=[{"@type": "Service", "@id": SITE + "/parts/#service", "name": "Automation parts supply", "url": SITE + "/parts/",
+                    "description": "Supply of current and obsolete automation parts (PLCs, HMIs, drives, I/O, sensors, safety and networking), with optional pre-programming for the customer's application.",
+                    "provider": {"@id": SITE + "/#business"}, "areaServed": ["Gold Coast", "Brisbane", "South East Queensland", "Northern NSW"]}])
+
+# ---------------------------------------------------------------- ABOUT
+about = phero('About', 'One contractor for', 'both sides of the job.',
+              'Licensed industrial electrical and automation from one company, from the first look to handover.', 'About')
+about += part('founder') + part('why') + '''<section class="tinted">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact reveal"><h3>Where we work</h3><p>Based on the Northern Gold Coast. Working across the Gold Coast, Brisbane, Logan, Ipswich, the rest of South East Queensland and Northern NSW.</p></div>
+      <div class="fact reveal d1"><h3>Licensed and insured</h3><p>QLD Electrical Contractor Licence 1513222. $10 million public and products liability insurance.</p></div>
+      <div class="fact reveal d2"><h3>Hours</h3><p>Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).</p></div>
+    </div>
+  </div>
+</section>
+''' + part('statement')
+page('/about/', 'About ProAct Automation | Jackson Price | Northern Gold Coast',
+     'ProAct Automation gives plants one accountable contractor for licensed industrial electrical and PLC, SCADA and drives programming. Based on the Northern Gold Coast.',
+     about, crumb='About')
+
+# ---------------------------------------------------------------- FAQ
+faq_html = part('faq')
+qa = re.findall(r'<summary>(.*?)</summary>\s*<p>(.*?)</p>', faq_html, re.S)
+def plain(x):
+    x = re.sub(r'<[^>]+>', '', x)
+    return x.replace('&rsquo;', "'").replace('&amp;', '&').replace('&ldquo;', '"').replace('&rdquo;', '"').strip()
+faq_schema = {"@type": "FAQPage", "@id": SITE + "/faq/#faq", "mainEntity": [
+    {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in qa]}
+faq_page = phero('FAQ', 'Questions plants', 'ask us.', 'Straight answers on what we do, where we work and how to get a job started.', 'FAQ')
+faq_page += faq_html.replace('<section id="faq">', '<section id="faq-list">') + CTA
+page('/faq/', 'FAQ | ProAct Automation | Industrial Electrical &amp; Automation',
+     'Answers on electrical and PLC work from one contractor, platforms, PLC upgrades, service area, breakdown callouts, quotes and licensing.',
+     faq_page, crumb='FAQ', schema_extra=[faq_schema])
+
+# ---------------------------------------------------------------- CONTACT
+contact = part('contact').replace('<section class="dark contact" id="contact">', '<section class="dark contact contact-top" id="contact">')
+contact = contact.replace('<span class="kicker reveal">Request a quote</span>', '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>\n      <span class="kicker reveal">Request a quote</span>')
+contact = contact.replace('<h2 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h2>', '<h1 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h1>')
+page('/contact/', 'Contact &amp; Quotes | ProAct Automation | 0481 583 220',
+     'Request a quote or call 0481 583 220. Industrial electrical and automation across the Gold Coast, Brisbane, SEQ and Northern NSW. Mon to Fri 6am to 4pm.',
+     contact + part('how').replace('href="/contact/" class="btn reveal d2"', 'href="%s" target="_blank" rel="noopener" class="btn reveal d2"' % QUOTE_FORM) + part('statement'),
+     crumb='Contact')
+
+print('built')

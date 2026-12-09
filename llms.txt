@@ -1,32 +1,36 @@
 # ProAct Automation
 
-> Industrial electrical and automation contractor based on the Gold Coast, Queensland, Australia. One licensed specialist does both the electrical work and the PLC, HMI, SCADA and drives programming, so clients deal with one contractor instead of two. Main focus: food and beverage / FMCG production lines and process plants.
+> Industrial electrical and automation contractor based on the Gold Coast, Queensland, Australia. One licensed contractor handles both the electrical work and the PLC, HMI, SCADA and drives programming, so clients deal with one contractor instead of two. Main focus: food and beverage / FMCG production lines and process plants.
 
 ## Key facts
 
 - Business name: ProAct Automation (legal entity: ProAct Automation Pty Ltd ATF ProAct Trust, ABN 79 967 749 932)
 - Licence: Queensland Electrical Contractor Licence 1513222
 - Founder: Jackson Price
-- Based in: Parkwood, Gold Coast QLD 4214
+- Based in: Northern Gold Coast, QLD
 - Service area: Gold Coast, Brisbane, Logan, Ipswich and South East Queensland, and Northern NSW
 - Phone: 0481 583 220
+- Hours: Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).
+- Insurance: $10 million public and products liability
 - Email: info@proactautomation.com.au
 - Website: https://proactautomation.com.au/
 - LinkedIn: https://www.linkedin.com/company/proactautomation
 
 ## Services
 
-- SCADA and data: Ignition, FactoryTalk, Citect
-- PLC upgrades: obsolete platforms moved to current hardware
-- New builds: panel, code, commissioning and documentation
+- New installs and line projects: new lines, machine installs, line extensions and modifications
+- Control system upgrades: obsolete PLCs, HMIs and drives migrated to current platforms
+- Commissioning: new, modified, imported and OEM machines; I/O, loop and functional testing
+- SCADA and data: Ignition, FactoryTalk, Citect; downtime and OEE
 - Vision and inspection: fill, cap, label and date code verification
 - Line optimisation: faster changeovers, fewer stops
-- Diagnostics: intermittent faults found and fixed at cause
-- Industrial electrical: licensed contracting, switchboards, motor control
+- Industrial electrical: licensed contracting, switchboards, MCCs, VSDs, machine wiring
+- Automation parts supply: PLCs, HMIs, drives, I/O, sensors, safety and networking, current and obsolete, at competitive prices with quick turnaround on quotes and supply; can be pre-programmed and configured for the customer's application before delivery so they are close to plug and play
+- Fault finding and diagnostics: intermittent faults found and fixed at cause
 
 ## Platforms
 
-Siemens (S7, TIA Portal), Rockwell / Allen-Bradley (Studio 5000, FactoryTalk), Schneider Electric, Citect SCADA, Ignition, Beckhoff, B&R, ABB, Danfoss, Festo, Omron, SICK, ifm, Pepperl+Fuchs, Pilz, AS-Interface, IO-Link. Line equipment including Krones and Kosme.
+Siemens (S7, TIA Portal), Rockwell / Allen-Bradley (Studio 5000, FactoryTalk), Schneider Electric, Citect SCADA, Ignition, Beckhoff (TwinCAT), B&R, Omron, ABB, Danfoss, Nidec Control Techniques, Festo, Omron, SICK, ifm, Pepperl+Fuchs, Pilz, AS-Interface, IO-Link. Networks: PROFINET, EtherNet/IP. Line equipment including Krones, Kosme, Tetra Pak, Alfa Laval and Sidel.
 
 ## Industries
 
@@ -35,3 +39,13 @@ Food and beverage production: filling and capping, packaging and palletising, ba
 ## Not to be confused with
 
 Proactive Automation (proactiveautomation.com.au) is a separate, unrelated business.
+
+## Pages
+
+- Home: https://proactautomation.com.au/
+- Services: https://proactautomation.com.au/services/
+- Parts supply: https://proactautomation.com.au/parts/
+- Food and beverage: https://proactautomation.com.au/food-beverage/
+- About: https://proactautomation.com.au/about/
+- FAQ: https://proactautomation.com.au/faq/
+- Contact and quotes: https://proactautomation.com.au/contact/
