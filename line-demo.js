@@ -13,6 +13,25 @@
   function setAlarm(txt,cls){alarm.textContent=txt; alarm.className='alarm'+(cls?' '+cls:'');}
   function setRun(on){running=on; runBtn.textContent=on?'Stop line':'Start line'; runBtn.classList.toggle('stopped',!on); state.classList.toggle('off',!on); state.innerHTML=on?'<i class="dot"></i>Running':'<i class="dot off"></i>Stopped'; setAlarm(on?'All stations OK':'Line stopped. Press start to run.', on?'':'warn');}
   function inWin(a,b){for(var i=0;i<bottles.length;i++){var o=bottles[i]; if(!o.falling&&o.x>=a&&o.x<=b) return o;} return null;}
+  var F={x:FILL-22,d:0,cur:null,pour:false}, C={x:CAP-16,d:0,cur:null,t:0};
+  function ease(cur,tgt,k,dt){return cur+(tgt-cur)*(1-Math.exp(-k*dt));}
+  function nextFor(a,b,done){var best=null; for(var i=0;i<bottles.length;i++){var o=bottles[i]; if(o.falling||done(o)||o.x>b-4) continue; if(o.x>=a-SP&&(!best||o.x>best.x)) best=o;} return best;}
+  function track(A,a,b,done,kx,kd,dt){
+    if(!(A.cur&&A.d>0.04&&A.cur.x<=b)) A.cur=nextFor(a,b,done);
+    var o=A.cur, tx=o?Math.max(a,Math.min(b,o.x)):a;
+    if(o&&o.x>=a&&o.x<=b&&Math.abs(A.x-o.x)<6) A.x+=v*dt;
+    A.x=ease(A.x,tx,kx,dt);
+    var ok=o&&!done(o)&&o.x>=a&&o.x<=b-5&&Math.abs(A.x-o.x)<1.5;
+    A.d=ease(A.d,ok?1:0,kd,dt);
+    if(o&&o.x>b-5) A.d=ease(A.d,0,kd*1.5,dt);
+    return ok&&A.d>0.92?o:null;
+  }
+  function actuators(dt){
+    var sc=v/100; var fo=track(F,FILL-22,FILL+22,function(o){return o.fd;},16*sc,26*sc,dt);
+    F.pour=false; if(fo){fo.fill=Math.min(fo.target,fo.fill+dt*v/13); F.pour=fo.fill<fo.target; if(fo.fill>=fo.target) fo.fd=1;}
+    var co=track(C,CAP-16,CAP+16,function(o){return o.c;},18*sc,30*sc,dt);
+    if(co){co.ct=(co.ct||0)+dt; if(co.ct>0.05/sc){co.capped=co.fault!=='cap'; co.c=1;}}
+  }
   function housing(x,label,active,w){
     w=w||60; active=active&&running; ctx.fillStyle='#16213B'; rr(x-w/2,26,w,78,8); ctx.fill();
     ctx.strokeStyle=active?'rgba(84,169,220,0.9)':'rgba(255,255,255,0.14)'; ctx.lineWidth=1.2; ctx.stroke();
@@ -33,19 +52,19 @@
   }
   function draw(){
     ctx.clearRect(0,0,W,H);
-    // FILLER: nozzle carriage follows the bottle and dips into the neck
-    var fb=inWin(FILL-24,FILL+24); housing(FILL,'FILLER',!!fb);
-    var nx=fb?fb.x:FILL, tip=fb?BELT-44:BELT-70;
-    ctx.fillStyle='#2A3A60'; ctx.fillRect(FILL-26,104,52,5);
-    ctx.fillStyle='#8FA3C2'; ctx.fillRect(nx-5,109,10,8); ctx.fillRect(nx-2,117,4,tip-117);
-    if(fb&&fb.fill<fb.target){ctx.fillStyle='#F2A33A'; var top=tip, bot=BELT-2-34*fb.fill; if(bot>top) ctx.fillRect(nx-1,top,2,bot-top);}
-    // CAPPER: chuck follows the bottle, holding the cap until it's screwed on
-    var cb=inWin(CAP-18,CAP+18); housing(CAP,'CAPPER',!!cb);
-    var cx=cb?cb.x:CAP, cy=cb?BELT-62:BELT-80;
-    ctx.fillStyle='#2A3A60'; ctx.fillRect(CAP-20,104,40,5);
-    ctx.fillStyle='#8FA3C2'; ctx.fillRect(cx-3,109,6,cy-109); ctx.fillRect(cx-8,cy,16,8);
-    if(cb){ if(!cb.capped&&cb.fault!=='cap'){ctx.fillStyle='#3D92D2'; ctx.fillRect(cx-5.5,cy+8,11,6);}
-      ctx.strokeStyle='rgba(84,169,220,0.9)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy+4,12,ca,ca+2); ctx.stroke(); }
+    // FILLER: nozzle carriage tracks the bottle, dips into the neck, fills, lifts and glides back
+    housing(FILL,'FILLER',F.d>0.1);
+    var tip=BELT-74+30*F.d;
+    ctx.fillStyle='#2A3A60'; ctx.fillRect(FILL-28,104,56,5);
+    ctx.fillStyle='#8FA3C2'; ctx.fillRect(F.x-6,109,12,8); ctx.fillRect(F.x-2,117,4,tip-117);
+    if(F.pour&&F.cur){ctx.fillStyle='#F2A33A'; var bot=BELT-2-34*F.cur.fill; if(bot>tip) ctx.fillRect(F.x-1,tip,2,bot-tip);}
+    // CAPPER: chuck tracks the bottle, lowers the cap on, spins it down, lifts and returns
+    housing(CAP,'CAPPER',C.d>0.1);
+    var cy=BELT-86+24*C.d;
+    ctx.fillStyle='#2A3A60'; ctx.fillRect(CAP-22,104,44,5);
+    ctx.fillStyle='#8FA3C2'; ctx.fillRect(C.x-3,109,6,cy-109); ctx.fillRect(C.x-8,cy,16,8);
+    if(!(C.cur&&(C.cur.capped||C.cur.fault==='cap'))){ctx.fillStyle='#3D92D2'; ctx.fillRect(C.x-5.5,cy+8,11,6);}
+    if(C.d>0.85&&C.cur&&!C.cur.capped){ctx.strokeStyle='rgba(84,169,220,0.9)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(C.x,cy+6,12,ca,ca+2); ctx.stroke();}
     // LABELLER: reel unwinds onto an applicator pad
     var lb=inWin(LAB-12,LAB+12); housing(LAB,'LABELLER',!!lb);
     ctx.strokeStyle='rgba(244,247,251,0.8)'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(LAB,78,11,0,7); ctx.stroke(); ctx.lineWidth=1.2;
@@ -77,15 +96,15 @@
   function step(dt){
     t+=dt; flash=Math.max(0,flash-dt); puff=Math.max(0,puff-dt); ink=Math.max(0,ink-dt); if(tag) tag.life-=dt;
     if(!running) return;
-    bp+=v*dt; ca+=dt*14; la+=dt*(inWin(LAB-12,LAB+12)?10:0.6);
+    bp+=v*dt; if(C.d>0.85) ca+=dt*16; actuators(dt); la+=dt*(inWin(LAB-12,LAB+12)?10:0.6);
     travelled+=v*dt;
     if(travelled>=SP){travelled-=SP; var f=queued||(Math.random()<0.05?['fill','cap','label','code'][Math.floor(Math.random()*4)]:null); queued=null;
       bottles.push({x:-20,y:BELT,fill:0,target:f==='fill'?0.5:0.92,fault:f,capped:false,labelled:false,coded:false,c:0,l:0,d:0,i:0,bad:null,falling:false,vy:0,rot:0});}
     for(var i=bottles.length-1;i>=0;i--){var b=bottles[i];
       if(b.falling){b.vy+=700*dt; b.y+=b.vy*dt; b.x+=v*0.25*dt; b.rot+=dt*2.4; if(b.y>BELT+66){bottles.splice(i,1); rej++; sRej.textContent=rej;} continue;}
       b.x+=v*dt;
-      if(b.x>FILL-24&&b.x<FILL+24) b.fill=Math.min(b.target,Math.max(b.fill,0.92*(b.x-(FILL-24))/44));
-      if(b.x>=CAP+8&&!b.c){b.c=1; b.capped=b.fault!=='cap';}
+      if(b.x>FILL+22) b.fd=1;
+      if(b.x>CAP+16) b.c=1;
       if(b.x>=LAB+12&&!b.l){b.l=1; b.labelled=b.fault!=='label';}
       if(b.x>=CODE+6&&!b.d){b.d=1; if(b.labelled&&b.fault!=='code'){b.coded=true; ink=0.12;}}
       if(b.x>=VIS&&!b.i){b.i=1; flash=0.25; b.bad=b.fill<0.85?'fill':(!b.capped?'cap':(!b.labelled?'label':(!b.coded?'code':null)));

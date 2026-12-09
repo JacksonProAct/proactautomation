@@ -189,7 +189,7 @@ fb_teaser = fb[:fb.index('    <div class="constraints">')] + '''    <div class="
 '''
 founder_strip = '''<section class="founder-strip">
   <div class="wrap fs-inner">
-    <img class="reveal" src="/jackson-price.webp" alt="Jackson Price, founder of ProAct Automation" width="640" height="640" loading="lazy">
+    <img class="reveal" src="/jackson-price.webp" alt="Jackson Price, founder of ProAct Automation" width="800" height="800" loading="lazy">
     <div>
       <span class="kicker reveal">Who you&rsquo;ll deal with</span>
       <p class="fs-quote reveal d1">The person you talk to is the person who wires the panel and <span class="g">writes the code.</span></p>
@@ -301,7 +301,7 @@ page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisb
 
 # ---------------------------------------------------------------- ABOUT
 about = phero('About', 'One contractor for', 'both sides of the job.',
-              'ProAct Automation was set up by Jackson Price so plants could get the licensed electrical work and the PLC, SCADA and drives programming from one accountable contractor.', 'About')
+              'Licensed industrial electrical and automation, done by the same person from the first look to handover.', 'About')
 about += part('founder') + part('why') + '''<section class="tinted">
   <div class="wrap">
     <div class="facts">
