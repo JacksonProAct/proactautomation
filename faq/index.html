@@ -151,7 +151,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=97c30315">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -164,12 +164,19 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="ProAct Automation home">
-      <img src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+      <img class="logo-c" src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+      <img class="logo-w" src="/proact-logo-white-240.webp" alt="" width="240" height="144" aria-hidden="true">
     </a>
-    <nav class="nav-links" id="navMenu" aria-label="Main"><a href="/services/">Services</a><a href="/food-beverage/">Food &amp; beverage</a><a href="/about/">About</a><a href="/faq/" aria-current="page">FAQ</a><a href="/contact/">Contact</a></nav>
+    <nav class="nav-links" id="navMenu" aria-label="Main"><div class="nav-item has-mega"><a href="/services/" class="nl">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="mega" role="group" aria-label="Services"><div class="mega-grid"><a href="/services/#scada"><b>SCADA &amp; data</b><span>See what your line is actually doing.</span></a><a href="/services/#plc-upgrades"><b>PLC upgrades &amp; migrations</b><span>Obsolete hardware, without losing how the line runs.</span></a><a href="/services/#new-builds"><b>New machines &amp; line builds</b><span>From the first sketch to a line running product.</span></a><a href="/services/#vision-inspection"><b>Vision &amp; inspection</b><span>Catch the bad one before it leaves the building.</span></a><a href="/services/#optimisation"><b>Line optimisation</b><span>More out of the line you already own.</span></a><a href="/services/#diagnostics"><b>Fault finding &amp; diagnostics</b><span>Found at the cause, not the symptom.</span></a><a href="/services/#industrial-electrical"><b>Industrial electrical</b><span>Licensed electrical by the people who write the code.</span></a><a href="/food-beverage/"><b>Food &amp; beverage lines</b><span>Built around hygiene, changeovers and traceability.</span></a></div><div class="mega-foot"><span>Not sure what you need?</span><a href="/contact/">Tell us the problem &rarr;</a></div></div></div><a href="/food-beverage/" class="nl">Food &amp; beverage</a><a href="/about/" class="nl">About</a><a href="/faq/" aria-current="page" class="nl">FAQ</a><a href="/contact/" class="nl">Contact</a>
+      <div class="nav-mob">
+        <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+        <a href="/contact/" class="btn">Request a quote <span class="arr">&rarr;</span></a>
+        <p>Mon&ndash;Fri 6am&ndash;4pm &middot; after-hours breakdowns available</p>
+      </div>
+    </nav>
     <a class="nav-phone" href="tel:+61481583220" aria-label="Call 0481 583 220"><svg><use href="#i-phone"/></svg><span>0481 583 220</span></a>
     <a href="/contact/" class="nav-cta">Request a quote</a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -278,6 +285,6 @@
   <a class="quote" href="/contact/">Request a quote</a>
 </div>
 
-<script src="/site.js" defer></script>
+<script src="/site.js?v=fa0b9029" defer></script>
 </body>
 </html>

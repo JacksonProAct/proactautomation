@@ -61,18 +61,61 @@ SERVICES = [
 NAV = [("/services/", "Services"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
 
 
+DETAIL = [
+    ("scada", "SCADA &amp; data", "See what your line is actually doing.",
+     "New SCADA and HMI systems, or tidying up the one you&rsquo;ve got. Downtime, rate loss and alarms captured in a way operators and managers will actually use.",
+     ["Ignition, FactoryTalk View and Citect SCADA", "HMI screen design that operators can read at a glance", "Downtime, OEE and production reporting", "Alarm rationalisation and historian setup", "Connecting PLCs, drives and field devices into one view"]),
+    ("plc-upgrades", "PLC upgrades &amp; migrations", "Obsolete hardware, without losing how the line runs.",
+     "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
+     ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
+    ("new-builds", "New machines &amp; line builds", "From the first sketch to a line running product.",
+     "Control panels, code, installation and commissioning for new machines and line extensions, delivered by one contractor so the drawings and the code stay in step.",
+     ["Control philosophy and functional descriptions", "Switchboards, control panels and MCCs", "PLC, HMI and drives programming", "Installation, testing and commissioning on your product", "Full handover pack: drawings, backups and manuals"]),
+    ("vision-inspection", "Vision &amp; inspection", "Catch the bad one before it leaves the building.",
+     "Fill level, cap, label and date code checks tied back into the line control, with reject systems that actually reject what they should.",
+     ["Fill level and cap presence checks", "Label and date code verification", "Reject systems that confirm the reject", "Results logged against batch and shift", "Integration with the PLC and SCADA"]),
+    ("optimisation", "Line optimisation", "More out of the line you already own.",
+     "Faster changeovers, fewer nuisance stops and better speed matching between machines, usually without buying new equipment.",
+     ["Changeover and recipe handling", "Speed matching and buffering between machines", "Nuisance stops found and removed", "Start-up and run-out sequences sorted", "Before and after numbers so you can see the gain"]),
+    ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
+     "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
+     ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"]),
+    ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
+     "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same person who programs the line.",
+     ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
+]
+
+
 def header(path):
-    links = ''.join(
-        '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if path == u else '', t) for u, t in NAV)
+    chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    mega = ''.join('<a href="/services/#%s"><b>%s</b><span>%s</span></a>' % (d[0], d[1], d[2]) for d in DETAIL) + '<a href="/food-beverage/"><b>Food &amp; beverage lines</b><span>Built around hygiene, changeovers and traceability.</span></a>'
+    items = []
+    for u, t in NAV:
+        cur = ' aria-current="page"' if path == u else ''
+        if u == '/services/':
+            items.append('<div class="nav-item has-mega"><a href="%s"%s class="nl">%s%s</a>'
+                         '<div class="mega" role="group" aria-label="Services"><div class="mega-grid">%s</div>'
+                         '<div class="mega-foot"><span>Not sure what you need?</span><a href="/contact/">Tell us the problem &rarr;</a></div></div></div>'
+                         % (u, cur, t, chev, mega))
+        else:
+            items.append('<a href="%s"%s class="nl">%s</a>' % (u, cur, t))
+    links = ''.join(items)
     return '''<header class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="ProAct Automation home">
-      <img src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+      <img class="logo-c" src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+      <img class="logo-w" src="/proact-logo-white-240.webp" alt="" width="240" height="144" aria-hidden="true">
     </a>
-    <nav class="nav-links" id="navMenu" aria-label="Main">%s</nav>
+    <nav class="nav-links" id="navMenu" aria-label="Main">%s
+      <div class="nav-mob">
+        <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+        <a href="/contact/" class="btn">Request a quote <span class="arr">&rarr;</span></a>
+        <p>Mon&ndash;Fri 6am&ndash;4pm &middot; after-hours breakdowns available</p>
+      </div>
+    </nav>
     <a class="nav-phone" href="tel:+61481583220" aria-label="Call 0481 583 220"><svg><use href="#i-phone"/></svg><span>0481 583 220</span></a>
     <a href="/contact/" class="nav-cta">Request a quote</a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
   </div>
 </header>''' % links
 
@@ -147,6 +190,10 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
            footer=part('footer'), js=js)
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    import hashlib
+    for a in ('styles.css', 'site.js', 'line-demo.js'):
+        h = hashlib.md5(open(a, 'rb').read()).hexdigest()[:8]
+        html = html.replace('"/%s"' % a, '"/%s?v=%s"' % (a, h))
     with open(out, 'w') as f:
         f.write(html)
     return path
@@ -205,29 +252,6 @@ page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold 
      scripts=('/line-demo.js',))
 
 # ---------------------------------------------------------------- SERVICES
-DETAIL = [
-    ("scada", "SCADA &amp; data", "See what your line is actually doing.",
-     "New SCADA and HMI systems, or tidying up the one you&rsquo;ve got. Downtime, rate loss and alarms captured in a way operators and managers will actually use.",
-     ["Ignition, FactoryTalk View and Citect SCADA", "HMI screen design that operators can read at a glance", "Downtime, OEE and production reporting", "Alarm rationalisation and historian setup", "Connecting PLCs, drives and field devices into one view"]),
-    ("plc-upgrades", "PLC upgrades &amp; migrations", "Obsolete hardware, without losing how the line runs.",
-     "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
-     ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
-    ("new-builds", "New machines &amp; line builds", "From the first sketch to a line running product.",
-     "Control panels, code, installation and commissioning for new machines and line extensions, delivered by one contractor so the drawings and the code stay in step.",
-     ["Control philosophy and functional descriptions", "Switchboards, control panels and MCCs", "PLC, HMI and drives programming", "Installation, testing and commissioning on your product", "Full handover pack: drawings, backups and manuals"]),
-    ("vision-inspection", "Vision &amp; inspection", "Catch the bad one before it leaves the building.",
-     "Fill level, cap, label and date code checks tied back into the line control, with reject systems that actually reject what they should.",
-     ["Fill level and cap presence checks", "Label and date code verification", "Reject systems that confirm the reject", "Results logged against batch and shift", "Integration with the PLC and SCADA"]),
-    ("optimisation", "Line optimisation", "More out of the line you already own.",
-     "Faster changeovers, fewer nuisance stops and better speed matching between machines, usually without buying new equipment.",
-     ["Changeover and recipe handling", "Speed matching and buffering between machines", "Nuisance stops found and removed", "Start-up and run-out sequences sorted", "Before and after numbers so you can see the gain"]),
-    ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
-     "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
-     ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"]),
-    ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
-     "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same person who programs the line.",
-     ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
-]
 rows = ''
 for i, (k, h, tag, p, items) in enumerate(DETAIL):
     rows += '''  <article class="sdetail reveal" id="{k}">
