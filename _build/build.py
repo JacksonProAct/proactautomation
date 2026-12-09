@@ -271,8 +271,9 @@ for i, (k, h, tag, p, items) in enumerate(DETAIL):
     <ul>{li}</ul>
   </article>
 '''.format(k=k, n=i + 1, h=h, tag=tag, p=p, li=''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
+    rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this', '<a class="btn" href="%s">Talk to us about this' % {'industrial-electrical': '/contact/electrical/', 'diagnostics': '/contact/support/', 'parts-supply': '/parts/'}.get(k, '/contact/project/'))
     if k == 'parts-supply':
-        rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
+        rows = rows.replace('<a class="btn" href="/parts/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
                             '<a class="btn" href="/parts/">See parts supply <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
 services_body = phero('Services', 'Industrial automation and electrical,', 'start to finish.',
                       'PLC, SCADA, drives, vision and licensed industrial electrical for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW.', 'Services')
@@ -340,7 +341,7 @@ parts_page = '''<section class="phero dark">
     <span class="kicker reveal">Automation parts supply</span>
     <h1 class="reveal d1">Any automation part, <span class="g">quoted and delivered.</span></h1>
     <p class="lead reveal d2">PLCs, HMIs, drives, sensors and everything in between, current or obsolete. Tell us the part you need and we&rsquo;ll get a competitive quote back to you quickly, then get it to you. If you want, we can pre-program it for your application too.</p>
-    <div class="actions reveal d3"><a href="/contact/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+    <div class="actions reveal d3"><a href="/contact/parts/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
     <div class="hero-meta reveal d3">
       <span><svg><use href="#i-check"/></svg>Current and obsolete parts</span>
       <span><svg><use href="#i-check"/></svg>Quick turnaround on quotes and supply</span>
@@ -443,7 +444,7 @@ parts_page = '''<section class="phero dark">
       <h2 class="reveal">Need a part? Send us the part number.</h2>
       <p class="reveal d1">Request a quote online, call, or email the part number or a photo of the label.</p>
     </div>
-    <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
+    <div class="actions reveal d2"><a href="/contact/parts/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
   </div>
 </section>
 '''
@@ -486,12 +487,77 @@ page('/faq/', 'FAQ | ProAct Automation | Industrial Electrical &amp; Automation'
      faq_page, crumb='FAQ', schema_extra=[faq_schema])
 
 # ---------------------------------------------------------------- CONTACT
+# ---------------------------------------------------------------- ENQUIRY PAGES
+# Per-service ServiceM8 request forms. Swap each URL for that service's own form link once it exists.
+FORMS = {'parts': QUOTE_FORM, 'project': QUOTE_FORM, 'support': QUOTE_FORM, 'electrical': QUOTE_FORM}
+ENQ = [
+    ('parts', 'Parts quote', 'Get a parts quote,', 'fast.',
+     'Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time. Need it pre-programmed for your application? Tell us that too.',
+     ['The part number, or a clear photo of the label or nameplate', 'How many, and how urgently you need it', 'The machine or system it goes into', 'Whether you want it pre-programmed for your application (program, parameters, network settings)', 'Where it needs to be delivered'],
+     'Start my parts request', 'Parts quote request',
+     'Any automation part, current or obsolete. Supply only is fine.'),
+    ('project', 'Project enquiry', 'Tell us about', 'your project.',
+     'New line, machine install, modification, control system upgrade, SCADA or commissioning. Give us the outline and whatever drawings or photos you have, and we&rsquo;ll come back to scope it properly.',
+     ['What you&rsquo;re trying to achieve, and rough timing', 'The line, machine or system involved', 'Photos, drawings, layouts or existing code if you have them', 'Any platform preferences (Siemens, Rockwell, Ignition and so on)', 'Shutdown windows or deadlines we need to work around'],
+     'Start my project enquiry', 'Project enquiry',
+     'New installs, modifications, upgrades, SCADA, vision and commissioning.'),
+    ('support', 'Breakdowns and support', 'Line down?', 'Call first.',
+     'If a line has stopped, calling is the fastest way to get us moving. For faults that keep coming back, send us the details and photos and we&rsquo;ll plan a visit around production.',
+     ['The machine and what it&rsquo;s doing, or not doing', 'Fault codes, HMI alarms or a photo of the screen', 'When it happens and how often', 'Any recent changes to the machine, the program or the product', 'Site address and access details'],
+     'Send the fault details', 'Fault or support request',
+     'Breakdowns, intermittent faults and ongoing support. After-hours callouts available (rates apply).'),
+    ('electrical', 'Electrical work', 'Book in', 'electrical work.',
+     'Switchboards, MCCs, VSD installs, machine and line wiring, plant modifications and testing. Send the scope and some photos and we&rsquo;ll quote it.',
+     ['What needs doing, and where on site', 'Photos of the board, panel or area', 'Drawings or single-line diagrams if you have them', 'Timing and any shutdown windows', 'Site address and access details'],
+     'Start my electrical request', 'Electrical work request',
+     'Licensed industrial electrical, QLD Electrical Contractor Licence 1513222.'),
+]
+ENQ_URL = {k: '/contact/%s/' % k for k, *_ in ENQ}
+
+
+def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
+    call_first = k == 'support'
+    phone_btn = '<a href="tel:+61481583220" class="btn%s"><svg><use href="#i-phone"/></svg>Call 0481 583 220</a>' % ('' if call_first else ' btn-ghost')
+    form_btn = '<a class="btn%s" href="%s" target="_blank" rel="noopener">%s <span class="arr">&rarr;</span></a>' % (' btn-ghost' if call_first else '', FORMS[k], btn)
+    mail = 'mailto:info@proactautomation.com.au?subject=' + subj.replace(' ', '%20')
+    li = ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)
+    return '''<section class="dark contact contact-top" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">{kicker}</span></nav>
+      <span class="kicker reveal">{kicker}</span>
+      <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
+      <p class="lead reveal d2">{lead}</p>
+      <div class="reach reveal d3">
+        <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
+        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>info@proactautomation.com.au</b></span></a>
+      </div>
+      <p class="hours reveal">{scope} Mon to Fri, 6am to 4pm.</p>
+    </div>
+    <div class="quote-card reveal d2">
+      <h3>What helps us quote fast</h3>
+      <p>The more of this you can send, the quicker we can come back with a firm answer. Photos make a big difference.</p>
+      <ul class="checklist">{li}</ul>
+      <div class="qc-actions">{first}{second}</div>
+      <p class="fine">The request form opens in a new tab and goes straight into our job system. You can also email photos and files to info@proactautomation.com.au.</p>
+    </div>
+  </div>
+</section>
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, scope=scope, li=li,
+           first=phone_btn if call_first else form_btn, second=form_btn if call_first else '')
+
+
+for k, kicker, h1, g, lead, items, btn, subj, scope in ENQ:
+    page(ENQ_URL[k], '%s | ProAct Automation | 0481 583 220' % kicker,
+         '%s Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.' % re.sub(r'&[a-z]+;', "'", lead.split('. ')[0] + '.'),
+         enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope), crumb=kicker)
+
 contact = part('contact').replace('<section class="dark contact" id="contact">', '<section class="dark contact contact-top" id="contact">')
 contact = contact.replace('<span class="kicker reveal">Request a quote</span>', '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>\n      <span class="kicker reveal">Request a quote</span>')
 contact = contact.replace('<h2 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h2>', '<h1 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h1>')
 page('/contact/', 'Contact &amp; Quotes | ProAct Automation | 0481 583 220',
      'Request a quote or call 0481 583 220. Industrial electrical and automation across the Gold Coast, Brisbane, SEQ and Northern NSW. Mon to Fri 6am to 4pm.',
-     contact + part('how').replace('href="/contact/" class="btn reveal d2"', 'href="%s" target="_blank" rel="noopener" class="btn reveal d2"' % QUOTE_FORM) + part('statement'),
+     contact + part('how') + part('statement'),
      crumb='Contact')
 
 print('built')
