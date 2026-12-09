@@ -83,6 +83,9 @@ DETAIL = [
     ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
      "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same contractor that programs the line.",
      ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
+    ("parts-supply", "Automation parts supply", "Every automation part, pre-programmed and ready to fit.",
+     "PLCs, HMIs, drives, I/O, sensors, safety gear, networking, power supplies and spares, for current and obsolete platforms. Send us the part number and we&rsquo;ll track it down and quote it at a competitive price. We can also load your program, parameters and settings before it ships, so it&rsquo;s as close to plug and play as possible when it arrives.",
+     ["PLCs, HMIs, drives, I/O, sensors, safety and networking", "Current and hard-to-find obsolete parts", "Pre-programmed and configured before delivery: PLC code, HMI projects, drive parameters, IP addresses", "Siemens, Allen-Bradley, Schneider, Omron and more", "Send a part number or a photo of the label", "Critical spares lists, and upgrade options for discontinued parts"]),
     ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
      "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
      ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"])
