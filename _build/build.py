@@ -54,9 +54,9 @@ BUSINESS = {
 
 SERVICES = [
     ("new-builds", "New installs and line projects"), ("plc-upgrades", "Control system upgrades and PLC migrations"),
-    ("scada", "SCADA and plant data"), ("vision-inspection", "Vision and inspection systems"),
+    ("commissioning", "Commissioning"), ("scada", "SCADA and plant data"), ("vision-inspection", "Vision and inspection systems"),
     ("optimisation", "Line optimisation"), ("industrial-electrical", "Industrial electrical contracting"),
-    ("diagnostics", "Fault finding and diagnostics")]
+    ("parts-supply", "Automation parts supply, including obsolete parts"), ("diagnostics", "Fault finding and diagnostics")]
 
 NAV = [("/services/", "Services"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
 
@@ -68,6 +68,9 @@ DETAIL = [
     ("plc-upgrades", "Control system upgrades", "Obsolete hardware, without losing how the line runs.",
      "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
      ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
+    ("commissioning", "Commissioning", "Started up properly, handed over properly.",
+     "Commissioning of new and modified machines, lines and control systems, including imported machines and equipment supplied by OEMs and other integrators. The electrical and the code are checked by the same contractor, so problems get fixed on the spot instead of passed between trades.",
+     ["I/O and loop checks against the drawings", "Functional and safety function testing", "Running up on product with your operators", "Imported and OEM machines connected and tested by a licensed electrical contractor", "Punch lists closed out and drawings updated to as-built"]),
     ("scada", "SCADA &amp; data", "See what your line is actually doing.",
      "New SCADA and HMI systems, or tidying up the one you&rsquo;ve got. Downtime, rate loss and alarms captured in a way operators and managers will actually use.",
      ["Ignition, FactoryTalk View and Citect SCADA", "HMI screen design that operators can read at a glance", "Downtime, OEE and production reporting", "Alarm rationalisation and historian setup", "Connecting PLCs, drives and field devices into one view"]),
@@ -224,8 +227,8 @@ CTA = '''<section class="cta-band">
 '''
 
 # ---------------------------------------------------------------- HOME
-home_services = part('services').replace('<p class="lead reveal d2">Seven services, one contractor. Pick the job that sounds like yours.</p>',
-    '<p class="lead reveal d2">Seven services, one contractor. Pick the job that sounds like yours, or <a class="textlink" href="/services/">see every service in detail &rarr;</a></p>')
+home_services = part('services').replace('From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code.</p>',
+    'From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code. <a class="textlink" href="/services/">See every service &rarr;</a></p>')
 fb = part('fb')
 fb_teaser = fb[:fb.index('    <div class="constraints">')] + '''    <div class="fb-foot reveal">
       <p>Hygiene, changeovers, traceability and downtime: we know what matters on a food line.</p>
@@ -289,7 +292,7 @@ services_body += '''<section class="tinted">
 </section>
 ''' + CTA
 page('/services/', 'Services | PLC, SCADA &amp; Industrial Electrical | ProAct Automation',
-     'New installs and line projects, control system upgrades, SCADA, vision inspection, line optimisation, licensed industrial electrical and fault finding. Gold Coast, Brisbane, SEQ and Northern NSW.',
+     'New installs and line projects, control system upgrades, commissioning, SCADA, vision, licensed industrial electrical, automation parts supply (including obsolete parts) and fault finding. Gold Coast, Brisbane, SEQ and Northern NSW.',
      services_body, crumb='Services',
      schema_extra=[{"@type": "Service", "@id": SITE + "/services/#" + k, "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"},
                     "areaServed": ["Gold Coast", "Brisbane", "South East Queensland", "Northern NSW"]} for k, n in SERVICES])

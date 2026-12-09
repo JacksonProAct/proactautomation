@@ -512,7 +512,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden;}
 .hp-top{padding:14px 16px 12px;}
 .hp-top b{display:block;font-size:1rem;color:#fff;}
 .hp-top span{font-size:.88rem;color:#9AA8BF;}
-.hp-row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;transition:background-color .3s var(--ease),transform .3s var(--ease);}
+.hp-row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:11px 16px;border-radius:14px;transition:background-color .3s var(--ease),transform .3s var(--ease);}
 .hp-row + .hp-row{border-top:1px solid rgba(255,255,255,.06);}
 .hp-row:hover{background:rgba(255,255,255,.06);}
 .hp-row i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--grad-bar);}
