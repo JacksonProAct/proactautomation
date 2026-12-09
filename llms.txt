@@ -7,7 +7,7 @@
 - Business name: ProAct Automation (legal entity: ProAct Automation Pty Ltd ATF ProAct Trust, ABN 79 967 749 932)
 - Licence: Queensland Electrical Contractor Licence 1513222
 - Founder: Jackson Price
-- Based in: Parkwood, Gold Coast QLD 4214
+- Based in: Northern Gold Coast, QLD
 - Service area: Gold Coast, Brisbane, Logan, Ipswich and South East Queensland, and Northern NSW
 - Phone: 0481 583 220
 - Hours: Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).
@@ -37,3 +37,12 @@ Food and beverage production: filling and capping, packaging and palletising, ba
 ## Not to be confused with
 
 Proactive Automation (proactiveautomation.com.au) is a separate, unrelated business.
+
+## Pages
+
+- Home: https://proactautomation.com.au/
+- Services: https://proactautomation.com.au/services/
+- Food and beverage: https://proactautomation.com.au/food-beverage/
+- About: https://proactautomation.com.au/about/
+- FAQ: https://proactautomation.com.au/faq/
+- Contact and quotes: https://proactautomation.com.au/contact/

@@ -1,0 +1,45 @@
+<!-- HERO -->
+<section class="hero dark" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">Industrial automation &middot; Licensed electrical</span>
+      <h1 class="reveal d1">The systems your plant runs on. <span class="g">One contractor from code to switchboard.</span></h1>
+      <p class="lead reveal d2">PLC, SCADA and drives programming <strong>plus</strong> licensed industrial electrical, for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW. Strongest in food and beverage.</p>
+      <div class="actions reveal d3">
+        <a href="#contact" class="btn">Discuss your project <span class="arr">&rarr;</span></a>
+        <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
+      </div>
+      <div class="hero-meta reveal d3">
+        <span><i class="dot"></i>QLD Electrical Contractor 1513222</span>
+        <span>Siemens &middot; Rockwell &middot; Schneider &middot; Ignition</span>
+      </div>
+    </div>
+
+    <div class="sim reveal d2" id="sim">
+      <div class="sim-top">
+        <div><b>Line 2 &middot; Bottling</b><span>Interactive demo. Try a fault.</span></div>
+        <span class="state" id="simState"><i class="dot"></i>Running</span>
+      </div>
+      <canvas id="simCanvas" width="560" height="300" role="img" aria-label="Animated bottling line: bottles are filled, capped, labelled, date coded, checked by a vision camera, and faulty bottles are rejected into a bin."></canvas>
+      <div class="hmi">
+        <div class="stats">
+          <div><small>Good</small><b id="sGood">0</b></div>
+          <div><small>Rejected</small><b id="sRej">0</b></div>
+          <div><small>Speed</small><b id="sBpm">0</b><em>bpm</em></div>
+        </div>
+        <div class="alarm" id="simAlarm" aria-live="polite">All stations OK</div>
+        <div class="ctrls">
+          <button type="button" class="hbtn run" id="simRun">Stop line</button>
+          <label class="speed">Speed<input type="range" id="simSpeed" min="60" max="260" value="140" aria-label="Line speed"></label>
+        </div>
+        <div class="faults">
+          <span>Inject a fault:</span>
+          <button type="button" class="hbtn" data-fault="fill">Low fill</button>
+          <button type="button" class="hbtn" data-fault="cap">Missing cap</button>
+          <button type="button" class="hbtn" data-fault="label">No label</button>
+          <button type="button" class="hbtn" data-fault="code">No date code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
