@@ -134,7 +134,7 @@ ICONS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true
 </svg>'''
 
 
-def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
+def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noindex=False):
     url = SITE + path
     graph = [BUSINESS] if path == '/' else [{"@type": "Electrician", "@id": SITE + "/#business", "name": "ProAct Automation", "url": SITE + "/", "telephone": "+61481583220"}]
     page_node = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
@@ -156,7 +156,7 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProAct Automation">
 <meta property="og:title" content="{title}">
@@ -192,12 +192,12 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
 {footer}
 {js}</body>
 </html>
-'''.format(title=title, desc=desc, url=url, site=SITE, ld=ld, icons=ICONS, header=header(path), body=body,
+'''.format(robots='<meta name="robots" content="noindex">\n' if noindex else '', title=title, desc=desc, url=url, site=SITE, ld=ld, icons=ICONS, header=header(path), body=body,
            footer=part('footer'), js=js)
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     import hashlib
-    for a in ('styles.css', 'site.js', 'line-demo.js'):
+    for a in ('styles.css', 'site.js', 'line-demo.js', 'sphere.js', 'forms.js'):
         h = hashlib.md5(open(a, 'rb').read()).hexdigest()[:8]
         html = html.replace('"/%s"' % a, '"/%s?v=%s"' % (a, h))
     with open(out, 'w') as f:
@@ -253,11 +253,32 @@ founder_strip = '''<section class="founder-strip">
 '''
 page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold Coast &amp; Brisbane',
      'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
-     part('hero') + part('trust') + part('why') + home_services + fb_teaser + part('platforms') + part('statement') + founder_strip + part('how') + part('contact'),
+     part('hero') + part('trust') + part('services-home') + part('why') + part('brands-sphere') + founder_strip + part('statement'),
+     scripts=('/sphere.js',),
      schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
      )
 
 # ---------------------------------------------------------------- SERVICES
+MORE = '''<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">Specialist services</span>
+        <h2 class="h2 reveal d1">More of what <span class="g">we do.</span></h2>
+      </div>
+      <p class="lead reveal d2">Each of these has its own page with the detail.</p>
+    </div>
+    <div class="enq-list two reveal"><a class="enq-card" href="/services/switchboard-upgrades/"><b>Switchboard &amp; MCC upgrades</b><span>Boards and MCCs upgraded around your shutdowns</span><em>&rarr;</em></a><a class="enq-card" href="/services/control-panels/"><b>Control panel builds</b><span>Built, tested and programmed before site</span><em>&rarr;</em></a><a class="enq-card" href="/services/machine-safety/"><b>Machine safety systems</b><span>Safety PLCs, interlocks, light curtains and e-stops</span><em>&rarr;</em></a><a class="enq-card" href="/services/electrical-drawings/"><b>Electrical CAD drawings</b><span>Schematics, layouts, single-lines and as-builts</span><em>&rarr;</em></a></div>
+    <div class="head" style="margin-top:56px">
+      <div>
+        <span class="kicker reveal">By area</span>
+        <h2 class="h2 reveal d1">Where <span class="g">we work.</span></h2>
+      </div>
+    </div>
+    <div class="enq-list two reveal"><a class="enq-card" href="/plc-programming-gold-coast/"><b>PLC programming Gold Coast</b><span>Yatala, Coomera, Molendinar, Burleigh and the Tweed</span><em>&rarr;</em></a><a class="enq-card" href="/plc-programming-brisbane/"><b>PLC programming Brisbane</b><span>Brisbane, Logan and Ipswich</span><em>&rarr;</em></a><a class="enq-card" href="/industrial-electrician-gold-coast/"><b>Industrial electrician Gold Coast</b><span>Licensed electrical for Gold Coast plants</span><em>&rarr;</em></a><a class="enq-card" href="/industrial-electrician-brisbane/"><b>Industrial electrician Brisbane</b><span>Factory and plant electrical</span><em>&rarr;</em></a><a class="enq-card" href="/northern-nsw/"><b>Northern NSW</b><span>Tweed, Byron, Ballina, Lismore and Casino</span><em>&rarr;</em></a><a class="enq-card" href="/areas/"><b>All areas we cover</b><span>Gold Coast, Brisbane and Northern NSW</span><em>&rarr;</em></a></div>
+  </div>
+</section>
+'''
 rows = ''
 for i, (k, h, tag, p, items) in enumerate(DETAIL):
     rows += '''  <article class="sdetail reveal" id="{k}">
@@ -271,8 +292,9 @@ for i, (k, h, tag, p, items) in enumerate(DETAIL):
     <ul>{li}</ul>
   </article>
 '''.format(k=k, n=i + 1, h=h, tag=tag, p=p, li=''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
+    rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this', '<a class="btn" href="%s">Talk to us about this' % {'industrial-electrical': '/contact/electrical/', 'diagnostics': '/contact/support/', 'parts-supply': '/parts/'}.get(k, '/contact/project/'))
     if k == 'parts-supply':
-        rows = rows.replace('<a class="btn" href="/contact/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
+        rows = rows.replace('<a class="btn" href="/parts/">Talk to us about this <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items),
                             '<a class="btn" href="/parts/">See parts supply <span class="arr">&rarr;</span></a>\n    </div>\n    <ul>' + ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items))
 services_body = phero('Services', 'Industrial automation and electrical,', 'start to finish.',
                       'PLC, SCADA, drives, vision and licensed industrial electrical for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW.', 'Services')
@@ -285,7 +307,7 @@ services_body += '''<section class="tinted">
     </div>
   </div>
 </section>
-<section>
+''' + MORE + '''<section>
   <div class="wrap">
     <div class="head">
       <div>
@@ -333,14 +355,14 @@ page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisb
      fb_page, crumb='Food &amp; beverage', scripts=('/line-demo.js',))
 
 # ---------------------------------------------------------------- PARTS
-MAIL_PARTS = 'mailto:info@proactautomation.com.au?subject=Parts%20enquiry'
+MAIL_PARTS = 'mailto:parts@proactautomation.com.au?subject=Parts%20enquiry'
 parts_page = '''<section class="phero dark">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Parts</span></nav>
     <span class="kicker reveal">Automation parts supply</span>
     <h1 class="reveal d1">Any automation part, <span class="g">quoted and delivered.</span></h1>
     <p class="lead reveal d2">PLCs, HMIs, drives, sensors and everything in between, current or obsolete. Tell us the part you need and we&rsquo;ll get a competitive quote back to you quickly, then get it to you. If you want, we can pre-program it for your application too.</p>
-    <div class="actions reveal d3"><a href="/contact/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
+    <div class="actions reveal d3"><a href="/contact/parts/" class="btn">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
     <div class="hero-meta reveal d3">
       <span><svg><use href="#i-check"/></svg>Current and obsolete parts</span>
       <span><svg><use href="#i-check"/></svg>Quick turnaround on quotes and supply</span>
@@ -443,7 +465,7 @@ parts_page = '''<section class="phero dark">
       <h2 class="reveal">Need a part? Send us the part number.</h2>
       <p class="reveal d1">Request a quote online, call, or email the part number or a photo of the label.</p>
     </div>
-    <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
+    <div class="actions reveal d2"><a href="/contact/parts/" class="btn btn-white">Request a parts quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a><a href="''' + MAIL_PARTS + '''" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email us</a></div>
   </div>
 </section>
 '''
@@ -485,13 +507,167 @@ page('/faq/', 'FAQ | ProAct Automation | Industrial Electrical &amp; Automation'
      'Answers on electrical and PLC work from one contractor, platforms, PLC upgrades, service area, breakdown callouts, quotes and licensing.',
      faq_page, crumb='FAQ', schema_extra=[faq_schema])
 
+
+# ---------------------------------------------------------------- PLATFORMS
+_cats = [('PLCs and controllers', ['Siemens S7-1200, S7-1500, S7-300/400 and S5 (TIA Portal, Step 7)', 'Allen-Bradley ControlLogix, CompactLogix, PLC-5, SLC 500 and MicroLogix (Studio 5000, RSLogix)', 'Schneider Electric Modicon (EcoStruxure Control Expert, Machine Expert)', 'Beckhoff (TwinCAT)', 'B&amp;R (Automation Studio)', 'Omron']),
+         ('SCADA and HMI', ['Ignition by Inductive Automation (integrator certification in progress)', 'FactoryTalk View SE and ME', 'Citect SCADA (AVEVA Plant SCADA)', 'Siemens WinCC and Comfort/Unified panels', 'PanelView Plus']),
+         ('Drives and motion', ['Danfoss VLT', 'Nidec Control Techniques', 'Allen-Bradley PowerFlex', 'Siemens SINAMICS', 'ABB', 'B&amp;R ACOPOS servo']),
+         ('Safety, sensors and networks', ['Pilz, Siemens F-series and GuardLogix safety', 'SICK, ifm, Pepperl+Fuchs and Omron sensing', 'PROFINET, EtherNet/IP, Modbus TCP', 'AS-Interface and IO-Link']),
+         ('Line equipment', ['Krones', 'Kosme', 'Tetra Pak', 'Alfa Laval', 'Sidel'])]
+_cat_html = ''.join('<div class="pcat reveal"><h3>%s</h3><ul class="ticks">%s</ul></div>' % (h, ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)) for h, items in _cats)
+platforms_body = phero('Platforms', 'Multi-vendor,', 'by design.',
+    'We work with the platform you&rsquo;ve already got. No push to rip and replace, and no lock-in to one brand.', 'Platforms')
+platforms_body += part('platforms').replace('<section id="platforms">', '<section id="platform-logos">').replace('Multi-vendor by design. We work with the platform you&rsquo;ve already got, no push to rip and replace.', 'PLCs, SCADA, drives, safety, sensing and the line equipment they control.') + \
+    '<section class="tinted"><div class="wrap"><div class="head"><div><span class="kicker reveal">In detail</span><h2 class="h2 reveal d1">What we program, <span class="g">install and support.</span></h2></div><p class="lead reveal d2">Not on the list? Ask. If it can be specified, it can be engineered.</p></div><div class="pcats">' + _cat_html + '</div></div></section>' + CTA
+page('/platforms/', 'Platforms | Siemens, Allen-Bradley, Schneider, Ignition &amp; More | ProAct Automation',
+     'PLC, SCADA, HMI, drives and safety platforms we program and support: Siemens, Allen-Bradley/Rockwell, Schneider, Beckhoff, B&amp;R, Ignition, Citect, Danfoss and more. Gold Coast, Brisbane, SEQ.',
+     platforms_body, crumb='Platforms')
+
 # ---------------------------------------------------------------- CONTACT
+# ---------------------------------------------------------------- ENQUIRY PAGES
+# Per-service request forms (n8n 'ProAct - Website - Enquiry Forms'): each submission becomes a ServiceM8 quote job with photos attached.
+N8N_FORM = 'https://proactautomation.app.n8n.cloud/form/'
+FORMS = {'parts': N8N_FORM + 'proact-parts-quote', 'project': N8N_FORM + 'proact-project-enquiry',
+         'support': N8N_FORM + 'proact-breakdown-support', 'electrical': N8N_FORM + 'proact-electrical-work'}
+ENQ = [
+    ('parts', 'Parts quote', 'Get a parts quote,', 'fast.',
+     'Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time. Need it pre-programmed for your application? Tell us that too.',
+     ['The part number, or a clear photo of the label or nameplate', 'How many, and how urgently you need it', 'The machine or system it goes into', 'Whether you want it pre-programmed for your application (program, parameters, network settings)', 'Where it needs to be delivered'],
+     'Send parts request', 'Parts quote request',
+     'Any automation part, current or obsolete. Supply only is fine.'),
+    ('project', 'Project enquiry', 'Tell us about', 'your project.',
+     'New line, machine install, modification, control system upgrade, SCADA or commissioning. Give us the outline and whatever drawings or photos you have, and we&rsquo;ll come back to scope it properly.',
+     ['What you&rsquo;re trying to achieve, and rough timing', 'The line, machine or system involved', 'Photos, drawings, layouts or existing code if you have them', 'Any platform preferences (Siemens, Rockwell, Ignition and so on)', 'Shutdown windows or deadlines we need to work around'],
+     'Send project enquiry', 'Project enquiry',
+     'New installs, modifications, upgrades, SCADA, vision and commissioning.'),
+    ('support', 'Breakdowns and support', 'Breakdown or a fault that', 'keeps coming back?',
+     'Send us the details and photos and we&rsquo;ll get on it, with visits planned around production. If a line has stopped right now, call 0481 583 220.',
+     ['The machine and what it&rsquo;s doing, or not doing', 'Fault codes, HMI alarms or a photo of the screen', 'When it happens and how often', 'Any recent changes to the machine, the program or the product', 'Site address and access details'],
+     'Send fault details', 'Fault or support request',
+     'Breakdowns, intermittent faults and ongoing support. After-hours callouts available (rates apply).'),
+    ('electrical', 'Electrical work', 'Book in', 'electrical work.',
+     'Switchboards, MCCs, VSD installs, machine and line wiring, plant modifications and testing. Send the scope and some photos and we&rsquo;ll quote it.',
+     ['What needs doing, and where on site', 'Photos of the board, panel or area', 'Drawings or single-line diagrams if you have them', 'Timing and any shutdown windows', 'Site address and access details'],
+     'Send electrical request', 'Electrical work request',
+     'Licensed industrial electrical, QLD Electrical Contractor Licence 1513222.'),
+]
+ENQ_URL = {k: '/contact/%s/' % k for k, *_ in ENQ}
+
+
+FORM_ENDPOINT = 'https://proactautomation.app.n8n.cloud/webhook/proact-website-enquiry'
+ENQ_TYPE = {'parts': 'Parts quote', 'project': 'Project enquiry', 'support': 'Breakdown / support', 'electrical': 'Electrical work'}
+
+
+def _f(name, label, kind='text', req=False, ph='', opts=None, full=False, auto=''):
+    r = ' required' if req else ''
+    star = ' <i aria-hidden="true">*</i>' if req else ''
+    cls = 'ff full' if full or kind in ('textarea', 'radio') else 'ff'
+    a = ' autocomplete="%s"' % auto if auto else ''
+    p = ' placeholder="%s"' % ph if ph else ''
+    if kind == 'textarea':
+        ctl = '<textarea id="f-%s" name="%s" rows="4"%s%s></textarea>' % (name, name, p, r)
+    elif kind == 'select':
+        ctl = '<select id="f-%s" name="%s"%s><option value="" selected disabled>Choose one</option>%s</select>' % (name, name, r, ''.join('<option>%s</option>' % o for o in opts))
+    elif kind == 'radio':
+        return '<fieldset class="%s"><legend>%s%s</legend><div class="chips">%s</div></fieldset>' % (cls, label, star, ''.join(
+            '<label class="chip"><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, o, r if i == 0 else '', o) for i, o in enumerate(opts)))
+    else:
+        ctl = '<input id="f-%s" name="%s" type="%s"%s%s%s>' % (name, name, kind, p, a, r)
+    return '<div class="%s"><label for="f-%s">%s%s</label>%s</div>' % (cls, name, label, star, ctl)
+
+
+CONTACT_FIELDS = (_f('name', 'Your name', req=True, auto='name') + _f('company', 'Company', req=True, auto='organization') +
+                  _f('email', 'Email', 'email', True, auto='email') + _f('phone', 'Phone', 'tel', True, '0400 000 000', auto='tel') +
+                  _f('site', 'Site address or suburb', req=True, full=True, auto='street-address'))
+TYPE_FIELDS = {
+    'parts': _f('parts', 'Part number(s) and quantity', 'textarea', True, 'One per line, e.g. 6ES7 315-2AG10-0AB0 x 1') +
+             _f('brand', 'Brand', ph='e.g. Siemens, Allen-Bradley') +
+             _f('urgency', 'How urgently do you need it?', 'select', True, opts=['Urgent, line is down', 'This week', 'No rush, pricing only']) +
+             _f('preprogram', 'Pre-programmed for your application?', 'radio', opts=['Yes', 'No', 'Not sure']) +
+             _f('notes', 'Anything else we should know?', 'textarea', ph='Machine it goes in, delivery details and so on'),
+    'project': _f('project_type', 'Type of project', 'select', True, opts=['New line or machine install', 'Modification or line extension', 'Control system upgrade', 'SCADA or plant data', 'Vision or inspection', 'Commissioning', 'Control panel build', 'Machine safety', 'Electrical drawings', 'Something else']) +
+               _f('platform', 'Platforms or equipment', ph='e.g. S7-1500, Ignition, Krones filler') +
+               _f('details', 'What are you trying to achieve?', 'textarea', True) +
+               _f('timing', 'Timing or shutdown windows', full=True),
+    'electrical': _f('details', 'What needs doing?', 'textarea', True, 'Switchboard, MCC, VSD, machine wiring, modifications...') +
+                  _f('timing', 'Timing or shutdown windows', full=True),
+    'support': _f('urgency', 'How urgent is it?', 'radio', True, opts=['Line is down now', 'Fault keeps coming back', 'Planned support']) +
+               _f('machine', 'Machine or equipment', req=True, full=True) +
+               _f('details', 'What is happening?', 'textarea', True, 'Fault codes, HMI alarms, what it is or isn&rsquo;t doing') +
+               _f('timing', 'When does it happen, and how often?', full=True),
+}
+FILE_LABEL = {'parts': 'Photos of the label or nameplate', 'project': 'Photos, drawings or files', 'electrical': 'Photos of the board, panel or area', 'support': 'Photos of the screen, fault or machine'}
+
+
+def enquiry_form(k, btn):
+    return '''<form class="enq-form" action="{ep}" method="post" enctype="multipart/form-data" novalidate data-thanks="/contact/thanks/">
+        <input type="hidden" name="enquiry_type" value="{t}">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fgrid">{cf}{tf}
+          <div class="ff full"><span class="flabel">{fl}</span>
+            <label class="drop" for="f-file-{k}"><input id="f-file-{k}" type="file" name="file" multiple accept="image/*,.pdf,.zip,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.csv,.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <b>Add photos or files</b><span class="drop-sub">Tap to choose, or drag them here. Up to 10 files, 15MB total.</span><span class="drop-list" aria-live="polite"></span></label>
+          </div>
+        </div>
+        <button class="btn btn-lg enq-submit" type="submit">{btn} <span class="arr">&rarr;</span></button>
+        <p class="form-msg" role="alert" aria-live="assertive"></p>
+        <p class="fine">Goes straight into our job system. We&rsquo;ll only use your details to reply to this request.</p>
+      </form>'''.format(ep=FORM_ENDPOINT, t=ENQ_TYPE[k], k=k, cf=CONTACT_FIELDS, tf=TYPE_FIELDS[k], fl=FILE_LABEL[k], btn=btn)
+
+
+def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
+    addr = 'parts@proactautomation.com.au' if k == 'parts' else 'info@proactautomation.com.au'
+    mail = 'mailto:' + addr + '?subject=' + subj.replace(' ', '%20')
+    li = ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)
+    return '''<section class="dark contact contact-top enq-sec" id="contact">
+  <div class="wrap enq-grid">
+    <div class="enq-side">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">{kicker}</span></nav>
+      <span class="kicker reveal">{kicker}</span>
+      <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
+      <p class="lead reveal d2">{lead}</p>
+      <div class="enq-tips reveal d2"><b>What helps us quote fast</b><ul class="checklist">{li}</ul></div>
+      <p class="enq-or reveal">Prefer to call or email?</p>
+      <div class="reach reach-sm reveal">
+        <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
+        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><b>{addr}</b></span></a>
+      </div>
+      <p class="hours reveal">{scope} Mon to Fri, 6am to 4pm.</p>
+    </div>
+    <div class="quote-card form-card reveal d1">
+      <h2>{btn_title}</h2>
+      {form}
+    </div>
+  </div>
+</section>
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li, btn_title=kicker, form=enquiry_form(k, btn))
+
+
+for k, kicker, h1, g, lead, items, btn, subj, scope in ENQ:
+    page(ENQ_URL[k], '%s | ProAct Automation | 0481 583 220' % kicker,
+         '%s Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.' % re.sub(r'&[a-z]+;', "'", lead.split('. ')[0] + '.'),
+         enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope), crumb=kicker, scripts=('/forms.js',))
+
 contact = part('contact').replace('<section class="dark contact" id="contact">', '<section class="dark contact contact-top" id="contact">')
 contact = contact.replace('<span class="kicker reveal">Request a quote</span>', '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>\n      <span class="kicker reveal">Request a quote</span>')
-contact = contact.replace('<h2 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h2>', '<h1 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h1>')
+contact = contact.replace('<h2 class="reveal d1">Tell us what you need. <span class="g">We&rsquo;ll take it from there.</span></h2>', '<h1 class="reveal d1">Tell us what you need. <span class="g">We&rsquo;ll take it from there.</span></h1>')
 page('/contact/', 'Contact &amp; Quotes | ProAct Automation | 0481 583 220',
      'Request a quote or call 0481 583 220. Industrial electrical and automation across the Gold Coast, Brisbane, SEQ and Northern NSW. Mon to Fri 6am to 4pm.',
-     contact + part('how').replace('href="/contact/" class="btn reveal d2"', 'href="%s" target="_blank" rel="noopener" class="btn reveal d2"' % QUOTE_FORM) + part('statement'),
+     contact + part('how') + part('statement'),
      crumb='Contact')
 
+thanks = '''<section class="dark contact contact-top" id="contact">
+  <div class="wrap">
+    <span class="kicker reveal">Request received</span>
+    <h1 class="reveal d1">Thanks, it&rsquo;s <span class="g">with us.</span></h1>
+    <p class="lead reveal d2">Your request and any photos have come straight through to our job system. We&rsquo;ll be in touch soon, usually the same business day.</p>
+    <p class="lead reveal d2">If a line is down right now, don&rsquo;t wait for us to call. Ring <a href="tel:+61481583220"><b>0481 583 220</b></a>.</p>
+    <div class="enq-primary reveal d3"><a class="btn btn-lg" href="/">Back to home <span class="arr">&rarr;</span></a></div>
+  </div>
+</section>
+'''
+page('/contact/thanks/', 'Thanks | ProAct Automation', 'Your request has been received by ProAct Automation.', thanks, noindex=True)
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'landings.py')).read())
 print('built')
