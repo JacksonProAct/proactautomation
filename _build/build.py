@@ -197,7 +197,7 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noind
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     import hashlib
-    for a in ('styles.css', 'site.js', 'line-demo.js', 'sphere.js'):
+    for a in ('styles.css', 'site.js', 'line-demo.js', 'sphere.js', 'forms.js'):
         h = hashlib.md5(open(a, 'rb').read()).hexdigest()[:8]
         html = html.replace('"/%s"' % a, '"/%s?v=%s"' % (a, h))
     with open(out, 'w') as f:
@@ -533,65 +533,121 @@ ENQ = [
     ('parts', 'Parts quote', 'Get a parts quote,', 'fast.',
      'Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time. Need it pre-programmed for your application? Tell us that too.',
      ['The part number, or a clear photo of the label or nameplate', 'How many, and how urgently you need it', 'The machine or system it goes into', 'Whether you want it pre-programmed for your application (program, parameters, network settings)', 'Where it needs to be delivered'],
-     'Start my parts request', 'Parts quote request',
+     'Send parts request', 'Parts quote request',
      'Any automation part, current or obsolete. Supply only is fine.'),
     ('project', 'Project enquiry', 'Tell us about', 'your project.',
      'New line, machine install, modification, control system upgrade, SCADA or commissioning. Give us the outline and whatever drawings or photos you have, and we&rsquo;ll come back to scope it properly.',
      ['What you&rsquo;re trying to achieve, and rough timing', 'The line, machine or system involved', 'Photos, drawings, layouts or existing code if you have them', 'Any platform preferences (Siemens, Rockwell, Ignition and so on)', 'Shutdown windows or deadlines we need to work around'],
-     'Start my project enquiry', 'Project enquiry',
+     'Send project enquiry', 'Project enquiry',
      'New installs, modifications, upgrades, SCADA, vision and commissioning.'),
     ('support', 'Breakdowns and support', 'Breakdown or a fault that', 'keeps coming back?',
      'Send us the details and photos and we&rsquo;ll get on it, with visits planned around production. If a line has stopped right now, call 0481 583 220.',
      ['The machine and what it&rsquo;s doing, or not doing', 'Fault codes, HMI alarms or a photo of the screen', 'When it happens and how often', 'Any recent changes to the machine, the program or the product', 'Site address and access details'],
-     'Send the fault details', 'Fault or support request',
+     'Send fault details', 'Fault or support request',
      'Breakdowns, intermittent faults and ongoing support. After-hours callouts available (rates apply).'),
     ('electrical', 'Electrical work', 'Book in', 'electrical work.',
      'Switchboards, MCCs, VSD installs, machine and line wiring, plant modifications and testing. Send the scope and some photos and we&rsquo;ll quote it.',
      ['What needs doing, and where on site', 'Photos of the board, panel or area', 'Drawings or single-line diagrams if you have them', 'Timing and any shutdown windows', 'Site address and access details'],
-     'Start my electrical request', 'Electrical work request',
+     'Send electrical request', 'Electrical work request',
      'Licensed industrial electrical, QLD Electrical Contractor Licence 1513222.'),
 ]
 ENQ_URL = {k: '/contact/%s/' % k for k, *_ in ENQ}
+
+
+FORM_ENDPOINT = 'https://proactautomation.app.n8n.cloud/webhook/proact-website-enquiry'
+ENQ_TYPE = {'parts': 'Parts quote', 'project': 'Project enquiry', 'support': 'Breakdown / support', 'electrical': 'Electrical work'}
+
+
+def _f(name, label, kind='text', req=False, ph='', opts=None, full=False, auto=''):
+    r = ' required' if req else ''
+    star = ' <i aria-hidden="true">*</i>' if req else ''
+    cls = 'ff full' if full or kind in ('textarea', 'radio') else 'ff'
+    a = ' autocomplete="%s"' % auto if auto else ''
+    p = ' placeholder="%s"' % ph if ph else ''
+    if kind == 'textarea':
+        ctl = '<textarea id="f-%s" name="%s" rows="4"%s%s></textarea>' % (name, name, p, r)
+    elif kind == 'select':
+        ctl = '<select id="f-%s" name="%s"%s><option value="" selected disabled>Choose one</option>%s</select>' % (name, name, r, ''.join('<option>%s</option>' % o for o in opts))
+    elif kind == 'radio':
+        return '<fieldset class="%s"><legend>%s%s</legend><div class="chips">%s</div></fieldset>' % (cls, label, star, ''.join(
+            '<label class="chip"><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, o, r if i == 0 else '', o) for i, o in enumerate(opts)))
+    else:
+        ctl = '<input id="f-%s" name="%s" type="%s"%s%s%s>' % (name, name, kind, p, a, r)
+    return '<div class="%s"><label for="f-%s">%s%s</label>%s</div>' % (cls, name, label, star, ctl)
+
+
+CONTACT_FIELDS = (_f('name', 'Your name', req=True, auto='name') + _f('company', 'Company', req=True, auto='organization') +
+                  _f('email', 'Email', 'email', True, auto='email') + _f('phone', 'Phone', 'tel', True, '0400 000 000', auto='tel') +
+                  _f('site', 'Site address or suburb', req=True, full=True, auto='street-address'))
+TYPE_FIELDS = {
+    'parts': _f('parts', 'Part number(s) and quantity', 'textarea', True, 'One per line, e.g. 6ES7 315-2AG10-0AB0 x 1') +
+             _f('brand', 'Brand', ph='e.g. Siemens, Allen-Bradley') +
+             _f('urgency', 'How urgently do you need it?', 'select', True, opts=['Urgent, line is down', 'This week', 'No rush, pricing only']) +
+             _f('preprogram', 'Pre-programmed for your application?', 'radio', opts=['Yes', 'No', 'Not sure']) +
+             _f('notes', 'Anything else we should know?', 'textarea', ph='Machine it goes in, delivery details and so on'),
+    'project': _f('project_type', 'Type of project', 'select', True, opts=['New line or machine install', 'Modification or line extension', 'Control system upgrade', 'SCADA or plant data', 'Vision or inspection', 'Commissioning', 'Control panel build', 'Machine safety', 'Electrical drawings', 'Something else']) +
+               _f('platform', 'Platforms or equipment', ph='e.g. S7-1500, Ignition, Krones filler') +
+               _f('details', 'What are you trying to achieve?', 'textarea', True) +
+               _f('timing', 'Timing or shutdown windows', full=True),
+    'electrical': _f('details', 'What needs doing?', 'textarea', True, 'Switchboard, MCC, VSD, machine wiring, modifications...') +
+                  _f('timing', 'Timing or shutdown windows', full=True),
+    'support': _f('urgency', 'How urgent is it?', 'radio', True, opts=['Line is down now', 'Fault keeps coming back', 'Planned support']) +
+               _f('machine', 'Machine or equipment', req=True, full=True) +
+               _f('details', 'What is happening?', 'textarea', True, 'Fault codes, HMI alarms, what it is or isn&rsquo;t doing') +
+               _f('timing', 'When does it happen, and how often?', full=True),
+}
+FILE_LABEL = {'parts': 'Photos of the label or nameplate', 'project': 'Photos, drawings or files', 'electrical': 'Photos of the board, panel or area', 'support': 'Photos of the screen, fault or machine'}
+
+
+def enquiry_form(k, btn):
+    return '''<form class="enq-form" action="{ep}" method="post" enctype="multipart/form-data" novalidate data-thanks="/contact/thanks/">
+        <input type="hidden" name="enquiry_type" value="{t}">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fgrid">{cf}{tf}
+          <div class="ff full"><span class="flabel">{fl}</span>
+            <label class="drop" for="f-file-{k}"><input id="f-file-{k}" type="file" name="file" multiple accept="image/*,.pdf,.zip,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.csv,.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <b>Add photos or files</b><span class="drop-sub">Tap to choose, or drag them here. Up to 10 files, 15MB total.</span><span class="drop-list" aria-live="polite"></span></label>
+          </div>
+        </div>
+        <button class="btn btn-lg enq-submit" type="submit">{btn} <span class="arr">&rarr;</span></button>
+        <p class="form-msg" role="alert" aria-live="assertive"></p>
+        <p class="fine">Goes straight into our job system. We&rsquo;ll only use your details to reply to this request.</p>
+      </form>'''.format(ep=FORM_ENDPOINT, t=ENQ_TYPE[k], k=k, cf=CONTACT_FIELDS, tf=TYPE_FIELDS[k], fl=FILE_LABEL[k], btn=btn)
 
 
 def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
     addr = 'parts@proactautomation.com.au' if k == 'parts' else 'info@proactautomation.com.au'
     mail = 'mailto:' + addr + '?subject=' + subj.replace(' ', '%20')
     li = ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)
-    return '''<section class="dark contact contact-top" id="contact">
-  <div class="wrap contact-grid">
-    <div>
+    return '''<section class="dark contact contact-top enq-sec" id="contact">
+  <div class="wrap enq-grid">
+    <div class="enq-side">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">{kicker}</span></nav>
       <span class="kicker reveal">{kicker}</span>
       <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
       <p class="lead reveal d2">{lead}</p>
-      <div class="enq-primary reveal d3">
-        <a class="btn btn-lg" href="{form}">{btn} <span class="arr">&rarr;</span></a>
-        <p>Takes a couple of minutes. Add photos in the form and it goes straight into our job system.</p>
-      </div>
+      <div class="enq-tips reveal d2"><b>What helps us quote fast</b><ul class="checklist">{li}</ul></div>
       <p class="enq-or reveal">Prefer to call or email?</p>
-      <div class="reach reveal">
+      <div class="reach reach-sm reveal">
         <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
-        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>{addr}</b></span></a>
+        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><b>{addr}</b></span></a>
       </div>
       <p class="hours reveal">{scope} Mon to Fri, 6am to 4pm.</p>
     </div>
-    <div class="quote-card reveal d2">
-      <h3>What helps us quote fast</h3>
-      <p>The more of this you can include, the quicker we can come back with a firm answer. Photos make a big difference.</p>
-      <ul class="checklist">{li}</ul>
-      <div class="qc-actions"><a class="btn" href="{form}">{btn} <span class="arr">&rarr;</span></a></div>
-      <p class="fine">Photos, drawings and PDFs can be attached in the form.</p>
+    <div class="quote-card form-card reveal d1">
+      <h2>{btn_title}</h2>
+      {form}
     </div>
   </div>
 </section>
-'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li, form=FORMS[k], btn=btn)
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li, btn_title=kicker, form=enquiry_form(k, btn))
 
 
 for k, kicker, h1, g, lead, items, btn, subj, scope in ENQ:
     page(ENQ_URL[k], '%s | ProAct Automation | 0481 583 220' % kicker,
          '%s Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.' % re.sub(r'&[a-z]+;', "'", lead.split('. ')[0] + '.'),
-         enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope), crumb=kicker)
+         enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope), crumb=kicker, scripts=('/forms.js',))
 
 contact = part('contact').replace('<section class="dark contact" id="contact">', '<section class="dark contact contact-top" id="contact">')
 contact = contact.replace('<span class="kicker reveal">Request a quote</span>', '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>\n      <span class="kicker reveal">Request a quote</span>')

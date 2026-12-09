@@ -73,7 +73,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5851a364">
+<link rel="stylesheet" href="/styles.css?v=3692bee4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,30 +103,37 @@
 </header>
 
 <main id="main">
-<section class="dark contact contact-top" id="contact">
-  <div class="wrap contact-grid">
-    <div>
+<section class="dark contact contact-top enq-sec" id="contact">
+  <div class="wrap enq-grid">
+    <div class="enq-side">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">Electrical work</span></nav>
       <span class="kicker reveal">Electrical work</span>
       <h1 class="reveal d1">Book in <span class="g">electrical work.</span></h1>
       <p class="lead reveal d2">Switchboards, MCCs, VSD installs, machine and line wiring, plant modifications and testing. Send the scope and some photos and we&rsquo;ll quote it.</p>
-      <div class="enq-primary reveal d3">
-        <a class="btn btn-lg" href="https://proactautomation.app.n8n.cloud/form/proact-electrical-work">Start my electrical request <span class="arr">&rarr;</span></a>
-        <p>Takes a couple of minutes. Add photos in the form and it goes straight into our job system.</p>
-      </div>
+      <div class="enq-tips reveal d2"><b>What helps us quote fast</b><ul class="checklist"><li><svg><use href="#i-check"/></svg>What needs doing, and where on site</li><li><svg><use href="#i-check"/></svg>Photos of the board, panel or area</li><li><svg><use href="#i-check"/></svg>Drawings or single-line diagrams if you have them</li><li><svg><use href="#i-check"/></svg>Timing and any shutdown windows</li><li><svg><use href="#i-check"/></svg>Site address and access details</li></ul></div>
       <p class="enq-or reveal">Prefer to call or email?</p>
-      <div class="reach reveal">
+      <div class="reach reach-sm reveal">
         <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
-        <a href="mailto:info@proactautomation.com.au?subject=Electrical%20work%20request"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>info@proactautomation.com.au</b></span></a>
+        <a href="mailto:info@proactautomation.com.au?subject=Electrical%20work%20request"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><b>info@proactautomation.com.au</b></span></a>
       </div>
       <p class="hours reveal">Licensed industrial electrical, QLD Electrical Contractor Licence 1513222. Mon to Fri, 6am to 4pm.</p>
     </div>
-    <div class="quote-card reveal d2">
-      <h3>What helps us quote fast</h3>
-      <p>The more of this you can include, the quicker we can come back with a firm answer. Photos make a big difference.</p>
-      <ul class="checklist"><li><svg><use href="#i-check"/></svg>What needs doing, and where on site</li><li><svg><use href="#i-check"/></svg>Photos of the board, panel or area</li><li><svg><use href="#i-check"/></svg>Drawings or single-line diagrams if you have them</li><li><svg><use href="#i-check"/></svg>Timing and any shutdown windows</li><li><svg><use href="#i-check"/></svg>Site address and access details</li></ul>
-      <div class="qc-actions"><a class="btn" href="https://proactautomation.app.n8n.cloud/form/proact-electrical-work">Start my electrical request <span class="arr">&rarr;</span></a></div>
-      <p class="fine">Photos, drawings and PDFs can be attached in the form.</p>
+    <div class="quote-card form-card reveal d1">
+      <h2>Electrical work</h2>
+      <form class="enq-form" action="https://proactautomation.app.n8n.cloud/webhook/proact-website-enquiry" method="post" enctype="multipart/form-data" novalidate data-thanks="/contact/thanks/">
+        <input type="hidden" name="enquiry_type" value="Electrical work">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fgrid"><div class="ff"><label for="f-name">Your name <i aria-hidden="true">*</i></label><input id="f-name" name="name" type="text" autocomplete="name" required></div><div class="ff"><label for="f-company">Company <i aria-hidden="true">*</i></label><input id="f-company" name="company" type="text" autocomplete="organization" required></div><div class="ff"><label for="f-email">Email <i aria-hidden="true">*</i></label><input id="f-email" name="email" type="email" autocomplete="email" required></div><div class="ff"><label for="f-phone">Phone <i aria-hidden="true">*</i></label><input id="f-phone" name="phone" type="tel" placeholder="0400 000 000" autocomplete="tel" required></div><div class="ff full"><label for="f-site">Site address or suburb <i aria-hidden="true">*</i></label><input id="f-site" name="site" type="text" autocomplete="street-address" required></div><div class="ff full"><label for="f-details">What needs doing? <i aria-hidden="true">*</i></label><textarea id="f-details" name="details" rows="4" placeholder="Switchboard, MCC, VSD, machine wiring, modifications..." required></textarea></div><div class="ff full"><label for="f-timing">Timing or shutdown windows</label><input id="f-timing" name="timing" type="text"></div>
+          <div class="ff full"><span class="flabel">Photos of the board, panel or area</span>
+            <label class="drop" for="f-file-electrical"><input id="f-file-electrical" type="file" name="file" multiple accept="image/*,.pdf,.zip,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.csv,.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <b>Add photos or files</b><span class="drop-sub">Tap to choose, or drag them here. Up to 10 files, 15MB total.</span><span class="drop-list" aria-live="polite"></span></label>
+          </div>
+        </div>
+        <button class="btn btn-lg enq-submit" type="submit">Send electrical request <span class="arr">&rarr;</span></button>
+        <p class="form-msg" role="alert" aria-live="assertive"></p>
+        <p class="fine">Goes straight into our job system. We&rsquo;ll only use your details to reply to this request.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -168,5 +175,6 @@
 </div>
 
 <script src="/site.js?v=fa0b9029" defer></script>
+<script src="/forms.js?v=22cc064f" defer></script>
 </body>
 </html>

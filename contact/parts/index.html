@@ -73,7 +73,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5851a364">
+<link rel="stylesheet" href="/styles.css?v=3692bee4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,30 +103,37 @@
 </header>
 
 <main id="main">
-<section class="dark contact contact-top" id="contact">
-  <div class="wrap contact-grid">
-    <div>
+<section class="dark contact contact-top enq-sec" id="contact">
+  <div class="wrap enq-grid">
+    <div class="enq-side">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">Parts quote</span></nav>
       <span class="kicker reveal">Parts quote</span>
       <h1 class="reveal d1">Get a parts quote, <span class="g">fast.</span></h1>
       <p class="lead reveal d2">Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time. Need it pre-programmed for your application? Tell us that too.</p>
-      <div class="enq-primary reveal d3">
-        <a class="btn btn-lg" href="https://proactautomation.app.n8n.cloud/form/proact-parts-quote">Start my parts request <span class="arr">&rarr;</span></a>
-        <p>Takes a couple of minutes. Add photos in the form and it goes straight into our job system.</p>
-      </div>
+      <div class="enq-tips reveal d2"><b>What helps us quote fast</b><ul class="checklist"><li><svg><use href="#i-check"/></svg>The part number, or a clear photo of the label or nameplate</li><li><svg><use href="#i-check"/></svg>How many, and how urgently you need it</li><li><svg><use href="#i-check"/></svg>The machine or system it goes into</li><li><svg><use href="#i-check"/></svg>Whether you want it pre-programmed for your application (program, parameters, network settings)</li><li><svg><use href="#i-check"/></svg>Where it needs to be delivered</li></ul></div>
       <p class="enq-or reveal">Prefer to call or email?</p>
-      <div class="reach reveal">
+      <div class="reach reach-sm reveal">
         <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
-        <a href="mailto:parts@proactautomation.com.au?subject=Parts%20quote%20request"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>parts@proactautomation.com.au</b></span></a>
+        <a href="mailto:parts@proactautomation.com.au?subject=Parts%20quote%20request"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><b>parts@proactautomation.com.au</b></span></a>
       </div>
       <p class="hours reveal">Any automation part, current or obsolete. Supply only is fine. Mon to Fri, 6am to 4pm.</p>
     </div>
-    <div class="quote-card reveal d2">
-      <h3>What helps us quote fast</h3>
-      <p>The more of this you can include, the quicker we can come back with a firm answer. Photos make a big difference.</p>
-      <ul class="checklist"><li><svg><use href="#i-check"/></svg>The part number, or a clear photo of the label or nameplate</li><li><svg><use href="#i-check"/></svg>How many, and how urgently you need it</li><li><svg><use href="#i-check"/></svg>The machine or system it goes into</li><li><svg><use href="#i-check"/></svg>Whether you want it pre-programmed for your application (program, parameters, network settings)</li><li><svg><use href="#i-check"/></svg>Where it needs to be delivered</li></ul>
-      <div class="qc-actions"><a class="btn" href="https://proactautomation.app.n8n.cloud/form/proact-parts-quote">Start my parts request <span class="arr">&rarr;</span></a></div>
-      <p class="fine">Photos, drawings and PDFs can be attached in the form.</p>
+    <div class="quote-card form-card reveal d1">
+      <h2>Parts quote</h2>
+      <form class="enq-form" action="https://proactautomation.app.n8n.cloud/webhook/proact-website-enquiry" method="post" enctype="multipart/form-data" novalidate data-thanks="/contact/thanks/">
+        <input type="hidden" name="enquiry_type" value="Parts quote">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fgrid"><div class="ff"><label for="f-name">Your name <i aria-hidden="true">*</i></label><input id="f-name" name="name" type="text" autocomplete="name" required></div><div class="ff"><label for="f-company">Company <i aria-hidden="true">*</i></label><input id="f-company" name="company" type="text" autocomplete="organization" required></div><div class="ff"><label for="f-email">Email <i aria-hidden="true">*</i></label><input id="f-email" name="email" type="email" autocomplete="email" required></div><div class="ff"><label for="f-phone">Phone <i aria-hidden="true">*</i></label><input id="f-phone" name="phone" type="tel" placeholder="0400 000 000" autocomplete="tel" required></div><div class="ff full"><label for="f-site">Site address or suburb <i aria-hidden="true">*</i></label><input id="f-site" name="site" type="text" autocomplete="street-address" required></div><div class="ff full"><label for="f-parts">Part number(s) and quantity <i aria-hidden="true">*</i></label><textarea id="f-parts" name="parts" rows="4" placeholder="One per line, e.g. 6ES7 315-2AG10-0AB0 x 1" required></textarea></div><div class="ff"><label for="f-brand">Brand</label><input id="f-brand" name="brand" type="text" placeholder="e.g. Siemens, Allen-Bradley"></div><div class="ff"><label for="f-urgency">How urgently do you need it? <i aria-hidden="true">*</i></label><select id="f-urgency" name="urgency" required><option value="" selected disabled>Choose one</option><option>Urgent, line is down</option><option>This week</option><option>No rush, pricing only</option></select></div><fieldset class="ff full"><legend>Pre-programmed for your application?</legend><div class="chips"><label class="chip"><input type="radio" name="preprogram" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="preprogram" value="No"><span>No</span></label><label class="chip"><input type="radio" name="preprogram" value="Not sure"><span>Not sure</span></label></div></fieldset><div class="ff full"><label for="f-notes">Anything else we should know?</label><textarea id="f-notes" name="notes" rows="4" placeholder="Machine it goes in, delivery details and so on"></textarea></div>
+          <div class="ff full"><span class="flabel">Photos of the label or nameplate</span>
+            <label class="drop" for="f-file-parts"><input id="f-file-parts" type="file" name="file" multiple accept="image/*,.pdf,.zip,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.csv,.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <b>Add photos or files</b><span class="drop-sub">Tap to choose, or drag them here. Up to 10 files, 15MB total.</span><span class="drop-list" aria-live="polite"></span></label>
+          </div>
+        </div>
+        <button class="btn btn-lg enq-submit" type="submit">Send parts request <span class="arr">&rarr;</span></button>
+        <p class="form-msg" role="alert" aria-live="assertive"></p>
+        <p class="fine">Goes straight into our job system. We&rsquo;ll only use your details to reply to this request.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -168,5 +175,6 @@
 </div>
 
 <script src="/site.js?v=fa0b9029" defer></script>
+<script src="/forms.js?v=22cc064f" defer></script>
 </body>
 </html>
