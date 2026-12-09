@@ -334,7 +334,7 @@ page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisb
      fb_page, crumb='Food &amp; beverage', scripts=('/line-demo.js',))
 
 # ---------------------------------------------------------------- PARTS
-MAIL_PARTS = 'mailto:info@proactautomation.com.au?subject=Parts%20enquiry'
+MAIL_PARTS = 'mailto:parts@proactautomation.com.au?subject=Parts%20enquiry'
 parts_page = '''<section class="phero dark">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Parts</span></nav>
@@ -519,7 +519,8 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
     call_first = k == 'support'
     phone_btn = '<a href="tel:+61481583220" class="btn%s"><svg><use href="#i-phone"/></svg>Call 0481 583 220</a>' % ('' if call_first else ' btn-ghost')
     form_btn = '<a class="btn%s" href="%s" target="_blank" rel="noopener">%s <span class="arr">&rarr;</span></a>' % (' btn-ghost' if call_first else '', FORMS[k], btn)
-    mail = 'mailto:info@proactautomation.com.au?subject=' + subj.replace(' ', '%20')
+    addr = 'parts@proactautomation.com.au' if k == 'parts' else 'info@proactautomation.com.au'
+    mail = 'mailto:' + addr + '?subject=' + subj.replace(' ', '%20')
     li = ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)
     return '''<section class="dark contact contact-top" id="contact">
   <div class="wrap contact-grid">
@@ -530,7 +531,7 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
       <p class="lead reveal d2">{lead}</p>
       <div class="reach reveal d3">
         <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
-        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>info@proactautomation.com.au</b></span></a>
+        <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>{addr}</b></span></a>
       </div>
       <p class="hours reveal">{scope} Mon to Fri, 6am to 4pm.</p>
     </div>
@@ -539,11 +540,11 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
       <p>The more of this you can send, the quicker we can come back with a firm answer. Photos make a big difference.</p>
       <ul class="checklist">{li}</ul>
       <div class="qc-actions">{first}{second}</div>
-      <p class="fine">The request form opens in a new tab and goes straight into our job system. You can also email photos and files to info@proactautomation.com.au.</p>
+      <p class="fine">The request form opens in a new tab and goes straight into our job system. You can also email photos and files to {addr}.</p>
     </div>
   </div>
 </section>
-'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, scope=scope, li=li,
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li,
            first=phone_btn if call_first else form_btn, second=form_btn if call_first else '')
 
 
