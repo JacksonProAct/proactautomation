@@ -559,3 +559,24 @@ html.menu-lock,html.menu-lock body{overflow:hidden;}
 .enq-list.two{grid-template-columns:1fr 1fr;}
 .enq-list.three{grid-template-columns:repeat(3,1fr);}
 @media (max-width:900px){.enq-list.two,.enq-list.three{grid-template-columns:1fr;}}
+/* home: compact service tiles + logo strip */
+.svc-grid.four{grid-template-columns:repeat(4,1fr);}
+@media (max-width:1080px){.svc-grid.four{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.svc-grid.four{grid-template-columns:1fr;}}
+.svc.tile{padding:24px 22px 22px;color:inherit;text-decoration:none;}
+.svc.tile h3{font-size:1.08rem;}
+.svc.tile p{font-size:.92rem;padding-right:18px;}
+.svc.tile .tgo{position:absolute;right:20px;bottom:18px;color:var(--blue);font-size:1.1rem;transition:transform .3s var(--ease);}
+.svc.tile:hover{transform:translateY(-3px);border-color:rgba(35,82,163,.35);box-shadow:var(--shadow-h);}
+.svc.tile:hover .tgo{transform:translateX(4px);}
+.logo-sec{padding-top:64px;padding-bottom:64px;}
+.logos-lead{text-align:center;color:var(--body);margin-bottom:26px;}
+.lgrid.strip{grid-template-columns:repeat(6,1fr);}
+@media (max-width:900px){.lgrid.strip{grid-template-columns:repeat(3,1fr);}}
+.logo-sec .logos-cap{text-align:center;margin-top:22px;}
+.pcats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pcat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:24px 22px;}
+.pcat h3{font-size:1.05rem;margin-bottom:6px;}
+.pcat .ticks li{font-size:.92rem;}
+@media (max-width:980px){.pcats{grid-template-columns:1fr 1fr;}}
+@media (max-width:620px){.pcats{grid-template-columns:1fr;}}

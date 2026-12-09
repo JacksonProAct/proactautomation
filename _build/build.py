@@ -253,7 +253,7 @@ founder_strip = '''<section class="founder-strip">
 '''
 page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold Coast &amp; Brisbane',
      'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
-     part('hero') + part('trust') + part('why') + home_services + fb_teaser + part('platforms') + part('statement') + founder_strip + part('how') + part('contact'),
+     part('hero') + part('trust') + part('services-home') + part('why') + part('platforms-strip') + fb_teaser + founder_strip + part('statement'),
      schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
      )
 
@@ -505,6 +505,22 @@ faq_page += faq_html.replace('<section id="faq">', '<section id="faq-list">') + 
 page('/faq/', 'FAQ | ProAct Automation | Industrial Electrical &amp; Automation',
      'Answers on electrical and PLC work from one contractor, platforms, PLC upgrades, service area, breakdown callouts, quotes and licensing.',
      faq_page, crumb='FAQ', schema_extra=[faq_schema])
+
+
+# ---------------------------------------------------------------- PLATFORMS
+_cats = [('PLCs and controllers', ['Siemens S7-1200, S7-1500, S7-300/400 and S5 (TIA Portal, Step 7)', 'Allen-Bradley ControlLogix, CompactLogix, PLC-5, SLC 500 and MicroLogix (Studio 5000, RSLogix)', 'Schneider Electric Modicon (EcoStruxure Control Expert, Machine Expert)', 'Beckhoff (TwinCAT)', 'B&amp;R (Automation Studio)', 'Omron']),
+         ('SCADA and HMI', ['Ignition by Inductive Automation (integrator certification in progress)', 'FactoryTalk View SE and ME', 'Citect SCADA (AVEVA Plant SCADA)', 'Siemens WinCC and Comfort/Unified panels', 'PanelView Plus']),
+         ('Drives and motion', ['Danfoss VLT', 'Nidec Control Techniques', 'Allen-Bradley PowerFlex', 'Siemens SINAMICS', 'ABB', 'B&amp;R ACOPOS servo']),
+         ('Safety, sensors and networks', ['Pilz, Siemens F-series and GuardLogix safety', 'SICK, ifm, Pepperl+Fuchs and Omron sensing', 'PROFINET, EtherNet/IP, Modbus TCP', 'AS-Interface and IO-Link']),
+         ('Line equipment', ['Krones', 'Kosme', 'Tetra Pak', 'Alfa Laval', 'Sidel'])]
+_cat_html = ''.join('<div class="pcat reveal"><h3>%s</h3><ul class="ticks">%s</ul></div>' % (h, ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)) for h, items in _cats)
+platforms_body = phero('Platforms', 'Multi-vendor,', 'by design.',
+    'We work with the platform you&rsquo;ve already got. No push to rip and replace, and no lock-in to one brand.', 'Platforms')
+platforms_body += part('platforms').replace('<section id="platforms">', '<section id="platform-logos">').replace('Multi-vendor by design. We work with the platform you&rsquo;ve already got, no push to rip and replace.', 'PLCs, SCADA, drives, safety, sensing and the line equipment they control.') + \
+    '<section class="tinted"><div class="wrap"><div class="head"><div><span class="kicker reveal">In detail</span><h2 class="h2 reveal d1">What we program, <span class="g">install and support.</span></h2></div><p class="lead reveal d2">Not on the list? Ask. If it can be specified, it can be engineered.</p></div><div class="pcats">' + _cat_html + '</div></div></section>' + CTA
+page('/platforms/', 'Platforms | Siemens, Allen-Bradley, Schneider, Ignition &amp; More | ProAct Automation',
+     'PLC, SCADA, HMI, drives and safety platforms we program and support: Siemens, Allen-Bradley/Rockwell, Schneider, Beckhoff, B&amp;R, Ignition, Citect, Danfoss and more. Gold Coast, Brisbane, SEQ.',
+     platforms_body, crumb='Platforms')
 
 # ---------------------------------------------------------------- CONTACT
 # ---------------------------------------------------------------- ENQUIRY PAGES
