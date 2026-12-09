@@ -502,7 +502,8 @@ header.nav.scrolled .nav-toggle{border-color:var(--hair);} header.nav.scrolled .
 }
 @media (max-width:520px){.nav-phone span{display:none;}.nav-phone{width:44px;height:44px;justify-content:center;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:0;transition:border-color .3s var(--ease),color .3s var(--ease);} header.nav.scrolled .nav-phone{border-color:var(--hair);} .nav-cta{padding:11px 14px;font-size:.85rem;}}
 @media (max-width:380px){.nav-cta{display:none;}}
-html.menu-lock,html.menu-lock body{overflow:hidden;}
+html.menu-lock{overflow:hidden;scroll-behavior:auto;}
+html.menu-lock header.nav{position:fixed;left:0;right:0;top:0;}
 @media (prefers-reduced-motion:reduce){header.nav *,header.nav::before{transition:none !important;}}
 @media (max-width:640px){.nav-phone{display:none;} .nav-cta{margin-left:auto;transition:opacity .35s var(--ease),transform .35s var(--ease),background-position .5s var(--ease);} header.nav.mbar-on .nav-cta{opacity:0;transform:translateY(-6px);pointer-events:none;}}
 @media (max-width:1060px){.nav-links .nav-item{display:block;} .nav-links .nav-item .nl{display:flex;}}
