@@ -197,7 +197,7 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noind
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     import hashlib
-    for a in ('styles.css', 'site.js', 'line-demo.js'):
+    for a in ('styles.css', 'site.js', 'line-demo.js', 'sphere.js'):
         h = hashlib.md5(open(a, 'rb').read()).hexdigest()[:8]
         html = html.replace('"/%s"' % a, '"/%s?v=%s"' % (a, h))
     with open(out, 'w') as f:
@@ -253,7 +253,8 @@ founder_strip = '''<section class="founder-strip">
 '''
 page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold Coast &amp; Brisbane',
      'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
-     part('hero') + part('trust') + part('services-home') + part('why') + part('platforms-strip') + fb_teaser + founder_strip + part('statement'),
+     part('hero') + part('trust') + part('services-home') + part('why') + part('brands-sphere') + founder_strip + part('statement'),
+     scripts=('/sphere.js',),
      schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
      )
 
