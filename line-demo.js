@@ -3,7 +3,7 @@
   var ctx=cv.getContext('2d'), W=560, H=300, BELT=212, SP=62;
   var FILL=88, CAP=172, LAB=256, CODE=336, VIS=414, REJ=490;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var running=!reduce, visible=true, v=140, bottles=[], travelled=SP, queued=null, t=0, good=0, rej=0, flash=0, puff=0, ink=0, tag=null;
+  var bp=0, ca=0, la=0, running=!reduce, visible=true, v=140, bottles=[], travelled=SP, queued=null, t=0, good=0, rej=0, flash=0, puff=0, ink=0, tag=null;
   var el=function(id){return document.getElementById(id);};
   var sGood=el('sGood'), sRej=el('sRej'), sBpm=el('sBpm'), alarm=el('simAlarm'), runBtn=el('simRun'), state=el('simState');
   var NAMES={fill:'Low fill',cap:'Missing cap',label:'No label',code:'No date code'};
@@ -14,7 +14,7 @@
   function setRun(on){running=on; runBtn.textContent=on?'Stop line':'Start line'; runBtn.classList.toggle('stopped',!on); state.classList.toggle('off',!on); state.innerHTML=on?'<i class="dot"></i>Running':'<i class="dot off"></i>Stopped'; setAlarm(on?'All stations OK':'Line stopped. Press start to run.', on?'':'warn');}
   function inWin(a,b){for(var i=0;i<bottles.length;i++){var o=bottles[i]; if(!o.falling&&o.x>=a&&o.x<=b) return o;} return null;}
   function housing(x,label,active,w){
-    w=w||60; ctx.fillStyle='#16213B'; rr(x-w/2,26,w,78,8); ctx.fill();
+    w=w||60; active=active&&running; ctx.fillStyle='#16213B'; rr(x-w/2,26,w,78,8); ctx.fill();
     ctx.strokeStyle=active?'rgba(84,169,220,0.9)':'rgba(255,255,255,0.14)'; ctx.lineWidth=1.2; ctx.stroke();
     ctx.fillStyle='#B4C3DA'; ctx.font=FONT; ctx.textAlign='center';
     var parts=label.split(' '); parts.forEach(function(p,i){ctx.fillText(p,x,44+i*11);});
@@ -45,11 +45,11 @@
     ctx.fillStyle='#2A3A60'; ctx.fillRect(CAP-20,104,40,5);
     ctx.fillStyle='#8FA3C2'; ctx.fillRect(cx-3,109,6,cy-109); ctx.fillRect(cx-8,cy,16,8);
     if(cb){ if(!cb.capped&&cb.fault!=='cap'){ctx.fillStyle='#3D92D2'; ctx.fillRect(cx-5.5,cy+8,11,6);}
-      ctx.strokeStyle='rgba(84,169,220,0.9)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy+4,12,t*14,t*14+2); ctx.stroke(); }
+      ctx.strokeStyle='rgba(84,169,220,0.9)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy+4,12,ca,ca+2); ctx.stroke(); }
     // LABELLER: reel unwinds onto an applicator pad
     var lb=inWin(LAB-12,LAB+12); housing(LAB,'LABELLER',!!lb);
     ctx.strokeStyle='rgba(244,247,251,0.8)'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(LAB,78,11,0,7); ctx.stroke(); ctx.lineWidth=1.2;
-    var a=t*(lb?10:0.6); ctx.strokeStyle='#8FA3C2'; ctx.beginPath(); ctx.moveTo(LAB,78); ctx.lineTo(LAB+Math.cos(a)*9,78+Math.sin(a)*9); ctx.stroke();
+    var a=la; ctx.strokeStyle='#8FA3C2'; ctx.beginPath(); ctx.moveTo(LAB,78); ctx.lineTo(LAB+Math.cos(a)*9,78+Math.sin(a)*9); ctx.stroke();
     ctx.fillStyle='#8FA3C2'; ctx.fillRect(LAB+14,104,5,72); ctx.fillStyle='#F4F7FB'; ctx.fillRect(LAB+12,BELT-32,8,15);
     // DATE CODER: inkjet head prints the batch and best-before onto the label
     var db=inWin(CODE-8,CODE+8); housing(CODE,'DATE CODER',!!db);
@@ -66,7 +66,7 @@
     if(puff>0){ctx.strokeStyle='rgba(244,247,251,'+(puff/0.25)+')'; for(var p=0;p<3;p++){ctx.beginPath(); ctx.moveTo(REJ-2,170+p*8); ctx.lineTo(REJ+8+p*3,176+p*8); ctx.stroke();}}
     // conveyor
     ctx.fillStyle='#24345C'; rr(6,BELT,548,10,5); ctx.fill();
-    ctx.strokeStyle='rgba(84,169,220,0.55)'; ctx.setLineDash([6,8]); ctx.lineDashOffset=-(t*v)%14; ctx.beginPath(); ctx.moveTo(12,BELT+5); ctx.lineTo(548,BELT+5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(84,169,220,0.55)'; ctx.setLineDash([6,8]); ctx.lineDashOffset=-bp%14; ctx.beginPath(); ctx.moveTo(12,BELT+5); ctx.lineTo(548,BELT+5); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle='#1A2540'; [40,160,280,400].forEach(function(x){ctx.fillRect(x,BELT+10,6,52);});
     bottles.forEach(function(b){if(!b.falling) bottle(b);});
     ctx.fillStyle='rgba(180,67,74,0.16)'; ctx.strokeStyle='rgba(220,110,115,0.7)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(468,244); ctx.lineTo(474,294); ctx.lineTo(546,294); ctx.lineTo(552,244); ctx.stroke(); ctx.fill(); ctx.lineWidth=1;
@@ -77,6 +77,7 @@
   function step(dt){
     t+=dt; flash=Math.max(0,flash-dt); puff=Math.max(0,puff-dt); ink=Math.max(0,ink-dt); if(tag) tag.life-=dt;
     if(!running) return;
+    bp+=v*dt; ca+=dt*14; la+=dt*(inWin(LAB-12,LAB+12)?10:0.6);
     travelled+=v*dt;
     if(travelled>=SP){travelled-=SP; var f=queued||(Math.random()<0.05?['fill','cap','label','code'][Math.floor(Math.random()*4)]:null); queued=null;
       bottles.push({x:-20,y:BELT,fill:0,target:f==='fill'?0.5:0.92,fault:f,capped:false,labelled:false,coded:false,c:0,l:0,d:0,i:0,bad:null,falling:false,vy:0,rot:0});}
