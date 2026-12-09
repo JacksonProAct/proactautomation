@@ -134,7 +134,7 @@ ICONS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true
 </svg>'''
 
 
-def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
+def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noindex=False):
     url = SITE + path
     graph = [BUSINESS] if path == '/' else [{"@type": "Electrician", "@id": SITE + "/#business", "name": "ProAct Automation", "url": SITE + "/", "telephone": "+61481583220"}]
     page_node = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
@@ -156,7 +156,7 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProAct Automation">
 <meta property="og:title" content="{title}">
@@ -192,7 +192,7 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None):
 {footer}
 {js}</body>
 </html>
-'''.format(title=title, desc=desc, url=url, site=SITE, ld=ld, icons=ICONS, header=header(path), body=body,
+'''.format(robots='<meta name="robots" content="noindex">\n' if noindex else '', title=title, desc=desc, url=url, site=SITE, ld=ld, icons=ICONS, header=header(path), body=body,
            footer=part('footer'), js=js)
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -488,8 +488,10 @@ page('/faq/', 'FAQ | ProAct Automation | Industrial Electrical &amp; Automation'
 
 # ---------------------------------------------------------------- CONTACT
 # ---------------------------------------------------------------- ENQUIRY PAGES
-# Per-service ServiceM8 request forms. Swap each URL for that service's own form link once it exists.
-FORMS = {'parts': QUOTE_FORM, 'project': QUOTE_FORM, 'support': QUOTE_FORM, 'electrical': QUOTE_FORM}
+# Per-service request forms (n8n 'ProAct - Website - Enquiry Forms'): each submission becomes a ServiceM8 quote job with photos attached.
+N8N_FORM = 'https://proactautomation.app.n8n.cloud/form/'
+FORMS = {'parts': N8N_FORM + 'proact-parts-quote', 'project': N8N_FORM + 'proact-project-enquiry',
+         'support': N8N_FORM + 'proact-breakdown-support', 'electrical': N8N_FORM + 'proact-electrical-work'}
 ENQ = [
     ('parts', 'Parts quote', 'Get a parts quote,', 'fast.',
      'Send the part number or a photo of the label and we&rsquo;ll come back with price, availability and lead time. Need it pre-programmed for your application? Tell us that too.',
@@ -527,7 +529,7 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
       <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
       <p class="lead reveal d2">{lead}</p>
       <div class="enq-primary reveal d3">
-        <a class="btn btn-lg" href="{form}" target="_blank" rel="noopener">{btn} <span class="arr">&rarr;</span></a>
+        <a class="btn btn-lg" href="{form}">{btn} <span class="arr">&rarr;</span></a>
         <p>Takes a couple of minutes. Add photos in the form and it goes straight into our job system.</p>
       </div>
       <p class="enq-or reveal">Prefer to call or email?</p>
@@ -541,8 +543,8 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
       <h3>What helps us quote fast</h3>
       <p>The more of this you can include, the quicker we can come back with a firm answer. Photos make a big difference.</p>
       <ul class="checklist">{li}</ul>
-      <div class="qc-actions"><a class="btn" href="{form}" target="_blank" rel="noopener">{btn} <span class="arr">&rarr;</span></a></div>
-      <p class="fine">Opens our request form in a new tab.</p>
+      <div class="qc-actions"><a class="btn" href="{form}">{btn} <span class="arr">&rarr;</span></a></div>
+      <p class="fine">Photos, drawings and PDFs can be attached in the form.</p>
     </div>
   </div>
 </section>
@@ -561,5 +563,17 @@ page('/contact/', 'Contact &amp; Quotes | ProAct Automation | 0481 583 220',
      'Request a quote or call 0481 583 220. Industrial electrical and automation across the Gold Coast, Brisbane, SEQ and Northern NSW. Mon to Fri 6am to 4pm.',
      contact + part('how') + part('statement'),
      crumb='Contact')
+
+thanks = '''<section class="dark contact contact-top" id="contact">
+  <div class="wrap">
+    <span class="kicker reveal">Request received</span>
+    <h1 class="reveal d1">Thanks, it&rsquo;s <span class="g">with us.</span></h1>
+    <p class="lead reveal d2">Your request and any photos have come straight through to our job system. We&rsquo;ll be in touch soon, usually the same business day.</p>
+    <p class="lead reveal d2">If a line is down right now, don&rsquo;t wait for us to call. Ring <a href="tel:+61481583220"><b>0481 583 220</b></a>.</p>
+    <div class="enq-primary reveal d3"><a class="btn btn-lg" href="/">Back to home <span class="arr">&rarr;</span></a></div>
+  </div>
+</section>
+'''
+page('/contact/thanks/', 'Thanks | ProAct Automation', 'Your request has been received by ProAct Automation.', thanks, noindex=True)
 
 print('built')
