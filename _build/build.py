@@ -501,8 +501,8 @@ ENQ = [
      ['What you&rsquo;re trying to achieve, and rough timing', 'The line, machine or system involved', 'Photos, drawings, layouts or existing code if you have them', 'Any platform preferences (Siemens, Rockwell, Ignition and so on)', 'Shutdown windows or deadlines we need to work around'],
      'Start my project enquiry', 'Project enquiry',
      'New installs, modifications, upgrades, SCADA, vision and commissioning.'),
-    ('support', 'Breakdowns and support', 'Line down?', 'Call first.',
-     'If a line has stopped, calling is the fastest way to get us moving. For faults that keep coming back, send us the details and photos and we&rsquo;ll plan a visit around production.',
+    ('support', 'Breakdowns and support', 'Breakdown or a fault that', 'keeps coming back?',
+     'Send us the details and photos and we&rsquo;ll get on it, with visits planned around production. If a line has stopped right now, call 0481 583 220.',
      ['The machine and what it&rsquo;s doing, or not doing', 'Fault codes, HMI alarms or a photo of the screen', 'When it happens and how often', 'Any recent changes to the machine, the program or the product', 'Site address and access details'],
      'Send the fault details', 'Fault or support request',
      'Breakdowns, intermittent faults and ongoing support. After-hours callouts available (rates apply).'),
@@ -516,9 +516,6 @@ ENQ_URL = {k: '/contact/%s/' % k for k, *_ in ENQ}
 
 
 def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
-    call_first = k == 'support'
-    phone_btn = '<a href="tel:+61481583220" class="btn%s"><svg><use href="#i-phone"/></svg>Call 0481 583 220</a>' % ('' if call_first else ' btn-ghost')
-    form_btn = '<a class="btn%s" href="%s" target="_blank" rel="noopener">%s <span class="arr">&rarr;</span></a>' % (' btn-ghost' if call_first else '', FORMS[k], btn)
     addr = 'parts@proactautomation.com.au' if k == 'parts' else 'info@proactautomation.com.au'
     mail = 'mailto:' + addr + '?subject=' + subj.replace(' ', '%20')
     li = ''.join('<li><svg><use href="#i-check"/></svg>%s</li>' % x for x in items)
@@ -529,7 +526,12 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
       <span class="kicker reveal">{kicker}</span>
       <h1 class="reveal d1">{h1} <span class="g">{g}</span></h1>
       <p class="lead reveal d2">{lead}</p>
-      <div class="reach reveal d3">
+      <div class="enq-primary reveal d3">
+        <a class="btn btn-lg" href="{form}" target="_blank" rel="noopener">{btn} <span class="arr">&rarr;</span></a>
+        <p>Takes a couple of minutes. Add photos in the form and it goes straight into our job system.</p>
+      </div>
+      <p class="enq-or reveal">Prefer to call or email?</p>
+      <div class="reach reveal">
         <a href="tel:+61481583220"><span class="ri"><svg><use href="#i-phone"/></svg></span><span><small>Call</small><b>0481 583 220</b></span></a>
         <a href="{mail}"><span class="ri"><svg><use href="#i-mail"/></svg></span><span><small>Email photos or files</small><b>{addr}</b></span></a>
       </div>
@@ -537,15 +539,14 @@ def enquiry_page(k, kicker, h1, g, lead, items, btn, subj, scope):
     </div>
     <div class="quote-card reveal d2">
       <h3>What helps us quote fast</h3>
-      <p>The more of this you can send, the quicker we can come back with a firm answer. Photos make a big difference.</p>
+      <p>The more of this you can include, the quicker we can come back with a firm answer. Photos make a big difference.</p>
       <ul class="checklist">{li}</ul>
-      <div class="qc-actions">{first}{second}</div>
-      <p class="fine">The request form opens in a new tab and goes straight into our job system. You can also email photos and files to {addr}.</p>
+      <div class="qc-actions"><a class="btn" href="{form}" target="_blank" rel="noopener">{btn} <span class="arr">&rarr;</span></a></div>
+      <p class="fine">Opens our request form in a new tab.</p>
     </div>
   </div>
 </section>
-'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li,
-           first=phone_btn if call_first else form_btn, second=form_btn if call_first else '')
+'''.format(kicker=kicker, h1=h1, g=g, lead=lead, mail=mail, addr=addr, scope=scope, li=li, form=FORMS[k], btn=btn)
 
 
 for k, kicker, h1, g, lead, items, btn, subj, scope in ENQ:
@@ -555,7 +556,7 @@ for k, kicker, h1, g, lead, items, btn, subj, scope in ENQ:
 
 contact = part('contact').replace('<section class="dark contact" id="contact">', '<section class="dark contact contact-top" id="contact">')
 contact = contact.replace('<span class="kicker reveal">Request a quote</span>', '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>\n      <span class="kicker reveal">Request a quote</span>')
-contact = contact.replace('<h2 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h2>', '<h1 class="reveal d1">Send us the line, the fault <span class="g">or the drawings.</span></h1>')
+contact = contact.replace('<h2 class="reveal d1">Tell us what you need. <span class="g">We&rsquo;ll take it from there.</span></h2>', '<h1 class="reveal d1">Tell us what you need. <span class="g">We&rsquo;ll take it from there.</span></h1>')
 page('/contact/', 'Contact &amp; Quotes | ProAct Automation | 0481 583 220',
      'Request a quote or call 0481 583 220. Industrial electrical and automation across the Gold Coast, Brisbane, SEQ and Northern NSW. Mon to Fri 6am to 4pm.',
      contact + part('how') + part('statement'),

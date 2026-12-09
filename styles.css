@@ -550,3 +550,8 @@ html.menu-lock,html.menu-lock body{overflow:hidden;}
 .qc-actions{display:grid;gap:10px;margin-top:22px;}
 .qc-actions .btn{width:100%;justify-content:center;}
 .quote-card .btn-ghost{color:var(--blue);}
+.enq-primary{margin:30px 0 8px;}
+.btn-lg{padding:18px 30px;font-size:1.08rem;}
+.enq-primary p{margin-top:12px;font-size:.92rem;color:#B7C3D6;}
+.enq-or{margin:26px 0 12px;font-weight:600;color:#fff;font-size:.95rem;}
+.enq-or + .reach{margin-top:0;}
