@@ -258,6 +258,26 @@ page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold 
      )
 
 # ---------------------------------------------------------------- SERVICES
+MORE = '''<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker reveal">Specialist services</span>
+        <h2 class="h2 reveal d1">More of what <span class="g">we do.</span></h2>
+      </div>
+      <p class="lead reveal d2">Each of these has its own page with the detail.</p>
+    </div>
+    <div class="enq-list two reveal"><a class="enq-card" href="/services/switchboard-upgrades/"><b>Switchboard &amp; MCC upgrades</b><span>Boards and MCCs upgraded around your shutdowns</span><em>&rarr;</em></a><a class="enq-card" href="/services/control-panels/"><b>Control panel builds</b><span>Built, tested and programmed before site</span><em>&rarr;</em></a><a class="enq-card" href="/services/machine-safety/"><b>Machine safety systems</b><span>Safety PLCs, interlocks, light curtains and e-stops</span><em>&rarr;</em></a><a class="enq-card" href="/services/electrical-drawings/"><b>Electrical CAD drawings</b><span>Schematics, layouts, single-lines and as-builts</span><em>&rarr;</em></a></div>
+    <div class="head" style="margin-top:56px">
+      <div>
+        <span class="kicker reveal">By area</span>
+        <h2 class="h2 reveal d1">Where <span class="g">we work.</span></h2>
+      </div>
+    </div>
+    <div class="enq-list two reveal"><a class="enq-card" href="/plc-programming-gold-coast/"><b>PLC programming Gold Coast</b><span>Yatala, Coomera, Molendinar, Burleigh and the Tweed</span><em>&rarr;</em></a><a class="enq-card" href="/plc-programming-brisbane/"><b>PLC programming Brisbane</b><span>Brisbane, Logan and Ipswich</span><em>&rarr;</em></a><a class="enq-card" href="/industrial-electrician-gold-coast/"><b>Industrial electrician Gold Coast</b><span>Licensed electrical for Gold Coast plants</span><em>&rarr;</em></a><a class="enq-card" href="/industrial-electrician-brisbane/"><b>Industrial electrician Brisbane</b><span>Factory and plant electrical</span><em>&rarr;</em></a><a class="enq-card" href="/northern-nsw/"><b>Northern NSW</b><span>Tweed, Byron, Ballina, Lismore and Casino</span><em>&rarr;</em></a><a class="enq-card" href="/areas/"><b>All areas we cover</b><span>Gold Coast, Brisbane and Northern NSW</span><em>&rarr;</em></a></div>
+  </div>
+</section>
+'''
 rows = ''
 for i, (k, h, tag, p, items) in enumerate(DETAIL):
     rows += '''  <article class="sdetail reveal" id="{k}">
@@ -286,7 +306,7 @@ services_body += '''<section class="tinted">
     </div>
   </div>
 </section>
-<section>
+''' + MORE + '''<section>
   <div class="wrap">
     <div class="head">
       <div>
@@ -576,4 +596,5 @@ thanks = '''<section class="dark contact contact-top" id="contact">
 '''
 page('/contact/thanks/', 'Thanks | ProAct Automation', 'Your request has been received by ProAct Automation.', thanks, noindex=True)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'landings.py')).read())
 print('built')

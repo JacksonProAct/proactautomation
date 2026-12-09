@@ -26,6 +26,10 @@
 - Vision and inspection: fill, cap, label and date code verification
 - Line optimisation: faster changeovers, fewer stops
 - Industrial electrical: licensed contracting, switchboards, MCCs, VSDs, machine wiring
+- Switchboard and MCC upgrades: planned around shutdowns
+- Control panel builds: PLC, machine, VSD and stainless washdown panels, tested and programmed before site
+- Machine safety systems: safety PLCs and relays, light curtains, guard interlocks, e-stop circuits (installation, programming and testing)
+- Electrical CAD drawings: schematics, panel layouts, single-line diagrams, as-builts
 - Automation parts supply: PLCs, HMIs, drives, I/O, sensors, safety and networking, current and obsolete, at competitive prices with quick turnaround on quotes and supply; can be pre-programmed and configured for the customer's application before delivery so they are close to plug and play
 - Fault finding and diagnostics: intermittent faults found and fixed at cause
 
@@ -50,3 +54,13 @@ Proactive Automation (proactiveautomation.com.au) is a separate, unrelated busin
 - About: https://proactautomation.com.au/about/
 - FAQ: https://proactautomation.com.au/faq/
 - Contact and quotes: https://proactautomation.com.au/contact/
+- Switchboard and MCC upgrades: https://proactautomation.com.au/services/switchboard-upgrades/
+- Control panel builds: https://proactautomation.com.au/services/control-panels/
+- Machine safety systems: https://proactautomation.com.au/services/machine-safety/
+- Electrical CAD drawings: https://proactautomation.com.au/services/electrical-drawings/
+- PLC programming Gold Coast: https://proactautomation.com.au/plc-programming-gold-coast/
+- PLC programming Brisbane: https://proactautomation.com.au/plc-programming-brisbane/
+- Industrial electrician Gold Coast: https://proactautomation.com.au/industrial-electrician-gold-coast/
+- Industrial electrician Brisbane: https://proactautomation.com.au/industrial-electrician-brisbane/
+- Northern NSW: https://proactautomation.com.au/northern-nsw/
+- Areas we cover: https://proactautomation.com.au/areas/
