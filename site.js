@@ -10,4 +10,19 @@
   window.addEventListener('scroll',upd,{passive:true}); upd();
   var t=document.getElementById('navToggle'), m=document.getElementById('navMenu');
   if(t&&m){ t.addEventListener('click',function(){var o=m.classList.toggle('open'); t.setAttribute('aria-expanded',o?'true':'false');}); }
+
+  var hdr=document.querySelector('header.nav');
+  function hs(){ if(hdr) hdr.classList.toggle('scrolled', window.scrollY>8); }
+  window.addEventListener('scroll',hs,{passive:true}); hs();
+  // smooth FAQ open/close
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('details').forEach(function(d){
+    var sum=d.querySelector('summary'), body=d.querySelector('p'); if(!sum||!body||reduce) return;
+    var wrap=document.createElement('div'); wrap.className='ans'; d.insertBefore(wrap,body); wrap.appendChild(body);
+    sum.addEventListener('click',function(e){
+      e.preventDefault();
+      if(d.open){ wrap.style.height=wrap.scrollHeight+'px'; requestAnimationFrame(function(){ wrap.style.height='0px'; }); setTimeout(function(){ d.open=false; wrap.style.height=''; },350); }
+      else { d.open=true; var h=wrap.scrollHeight; wrap.style.height='0px'; requestAnimationFrame(function(){ wrap.style.height=h+'px'; }); setTimeout(function(){ wrap.style.height=''; },360); }
+    });
+  });
 })();
