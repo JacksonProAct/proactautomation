@@ -16,31 +16,13 @@
       </div>
     </div>
 
-    <div class="sim reveal d2" id="sim">
-      <div class="sim-top">
-        <div><b>Line 2 &middot; Bottling</b><span>Interactive demo. Try a fault.</span></div>
-        <span class="state" id="simState"><i class="dot"></i>Running</span>
-      </div>
-      <canvas id="simCanvas" width="560" height="300" role="img" aria-label="Animated bottling line: bottles are filled, capped, labelled, date coded, checked by a vision camera, and faulty bottles are rejected into a bin."></canvas>
-      <div class="hmi">
-        <div class="stats">
-          <div><small>Good</small><b id="sGood">0</b></div>
-          <div><small>Rejected</small><b id="sRej">0</b></div>
-          <div><small>Speed</small><b id="sBpm">0</b><em>bpm</em></div>
-        </div>
-        <div class="alarm" id="simAlarm" aria-live="polite">All stations OK</div>
-        <div class="ctrls">
-          <button type="button" class="hbtn run" id="simRun">Stop line</button>
-          <label class="speed">Speed<input type="range" id="simSpeed" min="60" max="260" value="140" aria-label="Line speed"></label>
-        </div>
-        <div class="faults">
-          <span>Inject fault:</span>
-          <button type="button" class="hbtn" data-fault="fill">Low fill</button>
-          <button type="button" class="hbtn" data-fault="cap">Missing cap</button>
-          <button type="button" class="hbtn" data-fault="label">No label</button>
-          <button type="button" class="hbtn" data-fault="code">No date code</button>
-        </div>
-      </div>
+    <div class="hpanel reveal d2">
+      <div class="hp-top"><b>What we deliver</b><span>Electrical and automation, start to finish</span></div>
+      <a href="/services/#new-builds" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></i><div><b>New installs &amp; projects</b><span>New lines, machine installs, extensions and modifications</span></div><em>&rarr;</em></a>
+      <a href="/services/#plc-upgrades" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M19 9h4M19 15h4M1 9h4M1 15h4"/></svg></i><div><b>Control system upgrades</b><span>Obsolete PLCs, HMIs and drives onto current platforms</span></div><em>&rarr;</em></a>
+      <a href="/services/#scada" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></svg></i><div><b>SCADA &amp; plant data</b><span>Ignition, FactoryTalk and Citect, downtime and OEE</span></div><em>&rarr;</em></a>
+      <a href="/services/#industrial-electrical" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h4M7 10h4M15 6v4M7 14h10M7 18h10"/></svg></i><div><b>Industrial electrical</b><span>Switchboards, MCCs, VSDs and machine wiring</span></div><em>&rarr;</em></a>
+      <a href="/food-beverage/" class="hp-foot"><span>See an interactive bottling line on our food and beverage page</span><em>&rarr;</em></a>
     </div>
   </div>
 </section>

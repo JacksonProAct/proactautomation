@@ -506,3 +506,22 @@ html.menu-lock,html.menu-lock body{overflow:hidden;}
 @media (prefers-reduced-motion:reduce){header.nav *,header.nav::before{transition:none !important;}}
 @media (max-width:640px){.nav-phone{display:none;} .nav-cta{margin-left:auto;transition:opacity .35s var(--ease),transform .35s var(--ease),background-position .5s var(--ease);} header.nav.mbar-on .nav-cta{opacity:0;transform:translateY(-6px);pointer-events:none;}}
 @media (max-width:1060px){.nav-links .nav-item{display:block;} .nav-links .nav-item .nl{display:flex;}}
+
+/* hero panel (home) */
+.hpanel{background:rgba(255,255,255,.04);border:1px solid var(--hair-dark);border-radius:22px;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.35);backdrop-filter:blur(6px);}
+.hp-top{padding:14px 16px 12px;}
+.hp-top b{display:block;font-size:1rem;color:#fff;}
+.hp-top span{font-size:.88rem;color:#9AA8BF;}
+.hp-row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;transition:background-color .3s var(--ease),transform .3s var(--ease);}
+.hp-row + .hp-row{border-top:1px solid rgba(255,255,255,.06);}
+.hp-row:hover{background:rgba(255,255,255,.06);}
+.hp-row i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--grad-bar);}
+.hp-row i svg{width:22px;height:22px;color:#fff;}
+.hp-row b{display:block;color:#fff;font-size:1rem;font-weight:600;}
+.hp-row span{display:block;color:#9AA8BF;font-size:.88rem;line-height:1.45;margin-top:2px;}
+.hp-row em,.hp-foot em{font-style:normal;color:var(--sky);transition:transform .3s var(--ease);}
+.hp-row:hover em,.hp-foot:hover em{transform:translateX(4px);}
+.hp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:14px 16px;border-radius:14px;background:rgba(84,169,220,.1);color:#CFE3F3;font-size:.9rem;font-weight:500;transition:background-color .3s var(--ease);}
+.hp-foot:hover{background:rgba(84,169,220,.16);}
+.demo-sec{padding:96px 0;border-top:1px solid var(--hair-dark);}
+.demo-sec .h2{margin-bottom:18px;} .demo-sec .lead{margin:0 0 14px;} .demo-sec .actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}

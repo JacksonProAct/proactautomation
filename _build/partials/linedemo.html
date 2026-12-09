@@ -1,0 +1,38 @@
+<!-- LINE DEMO -->
+<section class="dark demo-sec">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">See it in action</span>
+      <h2 class="h2 reveal d1">A bottling line, <span class="g">running live.</span></h2>
+      <p class="lead reveal d2">Filler, capper, labeller, date coder, vision camera and reject, all talking to each other. This is the kind of line we install, upgrade and support.</p>
+      <p class="reveal d2" style="color:#B7C3D6">Try it: change the speed, stop the line, or inject a fault and watch the vision system catch it and kick the bad bottle into the bin.</p>
+      <div class="actions reveal d3"><a href="#contact" class="btn">Talk to us about your line <span class="arr">&rarr;</span></a></div>
+    </div>
+    <div class="sim reveal d2" id="sim">
+      <div class="sim-top">
+        <div><b>Line 2 &middot; Bottling</b><span>Interactive demo. Try a fault.</span></div>
+        <span class="state" id="simState"><i class="dot"></i>Running</span>
+      </div>
+      <canvas id="simCanvas" width="560" height="300" role="img" aria-label="Animated bottling line: bottles are filled, capped, labelled, date coded, checked by a vision camera, and faulty bottles are rejected into a bin."></canvas>
+      <div class="hmi">
+        <div class="stats">
+          <div><small>Good</small><b id="sGood">0</b></div>
+          <div><small>Rejected</small><b id="sRej">0</b></div>
+          <div><small>Speed</small><b id="sBpm">0</b><em>bpm</em></div>
+        </div>
+        <div class="alarm" id="simAlarm" aria-live="polite">All stations OK</div>
+        <div class="ctrls">
+          <button type="button" class="hbtn run" id="simRun">Stop line</button>
+          <label class="speed">Speed<input type="range" id="simSpeed" min="60" max="260" value="140" aria-label="Line speed"></label>
+        </div>
+        <div class="faults">
+          <span>Inject fault:</span>
+          <button type="button" class="hbtn" data-fault="fill">Low fill</button>
+          <button type="button" class="hbtn" data-fault="cap">Missing cap</button>
+          <button type="button" class="hbtn" data-fault="label">No label</button>
+          <button type="button" class="hbtn" data-fault="code">No date code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

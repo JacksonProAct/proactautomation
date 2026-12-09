@@ -53,36 +53,36 @@ BUSINESS = {
 }
 
 SERVICES = [
-    ("scada", "SCADA and plant data"), ("plc-upgrades", "PLC upgrades and migrations"),
-    ("new-builds", "New machine and line builds"), ("vision-inspection", "Vision and inspection systems"),
-    ("optimisation", "Line optimisation"), ("diagnostics", "Fault finding and diagnostics"),
-    ("industrial-electrical", "Industrial electrical contracting")]
+    ("new-builds", "New installs and line projects"), ("plc-upgrades", "Control system upgrades and PLC migrations"),
+    ("scada", "SCADA and plant data"), ("vision-inspection", "Vision and inspection systems"),
+    ("optimisation", "Line optimisation"), ("industrial-electrical", "Industrial electrical contracting"),
+    ("diagnostics", "Fault finding and diagnostics")]
 
 NAV = [("/services/", "Services"), ("/food-beverage/", "Food &amp; beverage"), ("/about/", "About"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
 
 
 DETAIL = [
+    ("new-builds", "New installs &amp; projects", "From the first sketch to a line running product.",
+     "New lines, machine installs, line extensions and plant modifications. Control panels, code, installation and commissioning delivered by one contractor, so the drawings and the code stay in step.",
+     ["Control philosophy and functional descriptions", "Switchboards, control panels and MCCs", "PLC, HMI and drives programming", "Installation, testing and commissioning on your product", "Full handover pack: drawings, backups and manuals"]),
+    ("plc-upgrades", "Control system upgrades", "Obsolete hardware, without losing how the line runs.",
+     "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
+     ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
     ("scada", "SCADA &amp; data", "See what your line is actually doing.",
      "New SCADA and HMI systems, or tidying up the one you&rsquo;ve got. Downtime, rate loss and alarms captured in a way operators and managers will actually use.",
      ["Ignition, FactoryTalk View and Citect SCADA", "HMI screen design that operators can read at a glance", "Downtime, OEE and production reporting", "Alarm rationalisation and historian setup", "Connecting PLCs, drives and field devices into one view"]),
-    ("plc-upgrades", "PLC upgrades &amp; migrations", "Obsolete hardware, without losing how the line runs.",
-     "Legacy PLCs moved to current hardware. The existing code is read and documented first, so the process knowledge built up over the years isn&rsquo;t lost in the move.",
-     ["Siemens S5 and S7-300/400 to S7-1500 and TIA Portal", "Allen-Bradley PLC-5 and SLC 500 to ControlLogix and CompactLogix", "Existing code reviewed and documented before anything changes", "Cutovers planned around your shutdown windows", "Backups and as-built documentation at handover"]),
-    ("new-builds", "New machines &amp; line builds", "From the first sketch to a line running product.",
-     "Control panels, code, installation and commissioning for new machines and line extensions, delivered by one contractor so the drawings and the code stay in step.",
-     ["Control philosophy and functional descriptions", "Switchboards, control panels and MCCs", "PLC, HMI and drives programming", "Installation, testing and commissioning on your product", "Full handover pack: drawings, backups and manuals"]),
     ("vision-inspection", "Vision &amp; inspection", "Catch the bad one before it leaves the building.",
      "Fill level, cap, label and date code checks tied back into the line control, with reject systems that actually reject what they should.",
      ["Fill level and cap presence checks", "Label and date code verification", "Reject systems that confirm the reject", "Results logged against batch and shift", "Integration with the PLC and SCADA"]),
     ("optimisation", "Line optimisation", "More out of the line you already own.",
      "Faster changeovers, fewer nuisance stops and better speed matching between machines, usually without buying new equipment.",
      ["Changeover and recipe handling", "Speed matching and buffering between machines", "Nuisance stops found and removed", "Start-up and run-out sequences sorted", "Before and after numbers so you can see the gain"]),
-    ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
-     "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
-     ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"]),
     ("industrial-electrical", "Industrial electrical", "Licensed electrical by the people who write the code.",
      "Licensed electrical contracting for production plants (QLD Electrical Contractor Licence 1513222), done by the same contractor that programs the line.",
      ["Switchboards and control panels", "Motor control and VSD installs", "Machine and line wiring", "Field instrumentation", "Testing and certification", "Plant modifications and relocations"]),
+    ("diagnostics", "Fault finding &amp; diagnostics", "Found at the cause, not the symptom.",
+     "Intermittent faults are where having the electrical and the code in one head pays off. No back and forth between &ldquo;it&rsquo;s the wiring&rdquo; and &ldquo;it&rsquo;s the program&rdquo;.",
+     ["Intermittent trips and drive faults", "Comms and network problems", "Machines with no drawings or nobody left who knows the code", "Breakdown callouts, with after-hours available (rates apply)", "Root cause written up so it doesn&rsquo;t come back"])
 ]
 
 
@@ -215,7 +215,7 @@ def phero(kicker, h1, g, lead, crumb):
 CTA = '''<section class="cta-band">
   <div class="wrap cta-inner">
     <div>
-      <h2 class="reveal">Got a line, a fault or a project?</h2>
+      <h2 class="reveal">Got a project, an upgrade or a line that needs work?</h2>
       <p class="reveal d1">Send the details or call. Don&rsquo;t know who to call? Call us, we&rsquo;ll figure it out.</p>
     </div>
     <div class="actions reveal d2"><a href="/contact/" class="btn btn-white">Request a quote <span class="arr">&rarr;</span></a><a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a></div>
@@ -249,7 +249,7 @@ page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold 
      'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
      part('hero') + part('trust') + part('why') + home_services + fb_teaser + part('platforms') + part('statement') + founder_strip + part('how') + part('contact'),
      schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
-     scripts=('/line-demo.js',))
+     )
 
 # ---------------------------------------------------------------- SERVICES
 rows = ''
@@ -289,7 +289,7 @@ services_body += '''<section class="tinted">
 </section>
 ''' + CTA
 page('/services/', 'Services | PLC, SCADA &amp; Industrial Electrical | ProAct Automation',
-     'SCADA, PLC upgrades, new builds, vision inspection, line optimisation, fault finding and licensed industrial electrical. Gold Coast, Brisbane, SEQ and Northern NSW.',
+     'New installs and line projects, control system upgrades, SCADA, vision inspection, line optimisation, licensed industrial electrical and fault finding. Gold Coast, Brisbane, SEQ and Northern NSW.',
      services_body, crumb='Services',
      schema_extra=[{"@type": "Service", "@id": SITE + "/services/#" + k, "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"},
                     "areaServed": ["Gold Coast", "Brisbane", "South East Queensland", "Northern NSW"]} for k, n in SERVICES])
@@ -299,29 +299,29 @@ fb_page = phero('Food &amp; beverage', 'Automation and electrical for', 'food an
                 'Years on high-speed FMCG lines. Filling, capping, labelling, date coding, inspection, packing and palletising, plus the process and CIP side upstream.', 'Food &amp; beverage')
 fb_body = fb.replace('<h2 class="h2 reveal d1">Food and beverage <span class="g">production.</span></h2>', '<h2 class="h2 reveal d1">The whole line, <span class="g">end to end.</span></h2>')
 fb_body = fb_body.replace('<span class="kicker reveal">Where we\'re strongest</span>', '<span class="kicker reveal">Where we&rsquo;re strongest</span>')
-fb_page += fb_body + '''<section>
+fb_page += part('linedemo') + fb_body + '''<section>
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker reveal">Typical jobs</span>
-        <h2 class="h2 reveal d1">The work that <span class="g">comes up most.</span></h2>
+        <span class="kicker reveal">What we do for food and beverage plants</span>
+        <h2 class="h2 reveal d1">New lines, upgrades <span class="g">and everything after.</span></h2>
       </div>
-      <p class="lead reveal d2">If it&rsquo;s stopping your line or slowing it down, it&rsquo;s probably on this list. If it isn&rsquo;t, call anyway.</p>
+      <p class="lead reveal d2">From new lines and machine installs to upgrades and modifications on lines that are already running. If it isn&rsquo;t on this list, call anyway.</p>
     </div>
     <div class="jobs">
-      <div class="job reveal"><h3>Filler and capper faults</h3><p>Fill accuracy, nozzle timing, cap torque and missing caps tracked down and fixed.</p></div>
-      <div class="job reveal d1"><h3>Labeller and date coder integration</h3><p>Coders and labellers talking properly to the line, with checks that the code is actually there.</p></div>
-      <div class="job reveal d2"><h3>Vision and reject systems</h3><p>Cameras that catch the bad product, and rejects that confirm it went in the bin.</p></div>
-      <div class="job reveal"><h3>Changeovers and recipes</h3><p>Product changes handled by recipe, not by an operator with a spanner and a notebook.</p></div>
-      <div class="job reveal d1"><h3>Old machines, no drawings</h3><p>Imported or legacy machines with no documentation brought back under control and documented.</p></div>
-      <div class="job reveal d2"><h3>Line extensions</h3><p>New conveyors, machines and panels added without breaking what already runs.</p></div>
+      <div class="job reveal"><h3>New lines and machine installs</h3><p>Fillers, cappers, labellers, conveyors and packers installed, wired, programmed and commissioned on your product.</p></div>
+      <div class="job reveal d1"><h3>Line extensions and modifications</h3><p>New machines, conveyors and panels added to running lines without breaking what already works.</p></div>
+      <div class="job reveal d2"><h3>Control system upgrades</h3><p>Obsolete PLCs, HMIs and drives moved to current platforms, with cutovers planned around your shutdowns.</p></div>
+      <div class="job reveal"><h3>Vision and traceability</h3><p>Fill, cap, label and date code inspection with rejects that confirm, tied into batch and shift data.</p></div>
+      <div class="job reveal d1"><h3>Changeovers and recipes</h3><p>Product changes handled by recipe, not by an operator with a spanner and a notebook.</p></div>
+      <div class="job reveal d2"><h3>Support for the lines you run</h3><p>Breakdowns, intermittent faults and old machines with no drawings, brought back under control and documented.</p></div>
     </div>
   </div>
 </section>
 ''' + CTA
 page('/food-beverage/', 'Food &amp; Beverage Automation | Gold Coast &amp; Brisbane | ProAct Automation',
-     'PLC, vision, date coding and licensed electrical for food and beverage production lines in South East Queensland and Northern NSW. Filling, capping, labelling, inspection and palletising.',
-     fb_page, crumb='Food &amp; beverage')
+     'New lines, upgrades, PLC, vision and licensed electrical for food and beverage production lines in South East Queensland and Northern NSW. Filling, capping, labelling, inspection and palletising.',
+     fb_page, crumb='Food &amp; beverage', scripts=('/line-demo.js',))
 
 # ---------------------------------------------------------------- ABOUT
 about = phero('About', 'One contractor for', 'both sides of the job.',
