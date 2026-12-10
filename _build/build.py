@@ -483,7 +483,7 @@ about += part('founder') + part('why') + '''<section class="tinted">
   <div class="wrap">
     <div class="facts">
       <div class="fact reveal"><h3>Where we work</h3><p>Based on the Northern Gold Coast. Working across the Gold Coast, Brisbane, Logan, Ipswich, the rest of South East Queensland and Northern NSW.</p></div>
-      <div class="fact reveal d1"><h3>Licensed and insured</h3><p>QLD Electrical Contractor Licence 1513222. $10 million public and products liability insurance.</p></div>
+      <div class="fact reveal d1"><h3>Licensed and insured</h3><p>QLD Electrical Contractor Licence 1513222. $10 million public and products liability insurance. <a class="textlink" href="/safety-compliance/">Safety &amp; compliance &rarr;</a></p></div>
       <div class="fact reveal d2"><h3>Hours</h3><p>Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).</p></div>
     </div>
   </div>
@@ -670,4 +670,5 @@ thanks = '''<section class="dark contact contact-top" id="contact">
 page('/contact/thanks/', 'Thanks | ProAct Automation', 'Your request has been received by ProAct Automation.', thanks, noindex=True)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'landings.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trust.py')).read())
 print('built')

@@ -58,6 +58,8 @@ Proactive Automation (proactiveautomation.com.au) is a separate, unrelated busin
 - Control panel builds: https://proactautomation.com.au/services/control-panels/
 - Machine safety systems: https://proactautomation.com.au/services/machine-safety/
 - Electrical CAD drawings: https://proactautomation.com.au/services/electrical-drawings/
+- Safety and compliance (licence, insurance, company details): https://proactautomation.com.au/safety-compliance/
+- Capability statement (PDF): https://proactautomation.com.au/ProAct-Automation-Capability-Statement.pdf
 - PLC programming Gold Coast: https://proactautomation.com.au/plc-programming-gold-coast/
 - PLC programming Brisbane: https://proactautomation.com.au/plc-programming-brisbane/
 - Industrial electrician Gold Coast: https://proactautomation.com.au/industrial-electrician-gold-coast/

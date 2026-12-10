@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>ProAct Automation Capability Statement</title>
+<style>
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0B111E;--midnight:#1A265D;--blue:#2352A3;--bright:#3D92D2;--sky:#54A9DC;--ice:#9FD0F0;--tint:#EFF3F9;--ink:#131822;--body:#4F5B6E;--hair:rgba(19,24,34,.12);
+--grad:linear-gradient(100deg,#0B111E 0%,#1A265D 26%,#2352A3 62%,#54A9DC 100%);--bar:linear-gradient(90deg,#1A265D 0%,#2352A3 45%,#54A9DC 100%)}
+body{font-family:'Inter',sans-serif;color:var(--ink);font-size:9.2pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.top{background:var(--navy);color:#fff;padding:9mm 15mm 8mm;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2mm;background:var(--bar)}
+.top .row{display:flex;justify-content:space-between;align-items:flex-start}
+.top img{height:17mm}
+.top .doc{text-align:right;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);font-weight:600}
+.top .doc b{display:block;font-size:15pt;letter-spacing:-.01em;text-transform:none;color:#fff;margin-top:1.5mm}
+.top h1{font-size:20pt;line-height:1.08;letter-spacing:-.03em;margin-top:4.5mm;max-width:150mm}
+.g{color:#6DB8E6}
+.top p{color:#C7D3E6;font-size:9.6pt;margin-top:3mm;max-width:165mm;line-height:1.5}
+.slim{padding:6mm 15mm 5mm}
+.slim .row{align-items:center}
+.slim img{height:13mm}
+.content{padding:5.5mm 15mm 0;flex:1}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:5.5mm}
+.fact{background:var(--tint);border-radius:3mm;padding:3mm 3.6mm}
+.fact b{display:block;font-size:10.2pt;letter-spacing:-.01em;margin-bottom:.8mm}
+.fact span{color:var(--body);font-size:8.2pt;line-height:1.35;display:block}
+.fact.safe{background:var(--navy);color:#fff}.fact.safe span{color:#C7D3E6}
+.safety{background:var(--navy);color:#fff;border-radius:3.4mm;padding:4.5mm 6mm;margin-bottom:5mm;position:relative;overflow:hidden}
+.safety::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.6mm;background:var(--bar)}
+.safety h2{color:var(--ice)}
+.safety .st{font-size:12.4pt;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:2.6mm}
+.safety p.sub{color:#C7D3E6;font-size:8.5pt;margin-bottom:3.2mm;line-height:1.42}
+.safety .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
+.safety ul.t li{color:#E4ECF7;font-size:8.3pt}
+.why.three{grid-template-columns:1fr 1fr 1fr}
+h2{font-size:8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:3.4mm;display:flex;align-items:center;gap:2.4mm}
+h2::before{content:"";width:2.4mm;height:2.4mm;border-radius:.6mm;background:var(--bar)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 7mm;margin-bottom:4.5mm}
+.svc div{border-top:.3mm solid var(--hair);padding-top:1.8mm}
+.svc b{font-size:9.3pt;display:block;margin-bottom:.6mm;letter-spacing:-.01em}
+.svc p{color:var(--body);font-size:8.1pt;line-height:1.36}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+ul.t{list-style:none}
+ul.t li{position:relative;padding-left:4.6mm;margin-bottom:.9mm;font-size:8.5pt;color:var(--ink)}
+ul.t li::before{content:"";position:absolute;left:0;top:1.5mm;width:2mm;height:2mm;border-radius:50%;background:var(--bar)}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm;margin-bottom:4.5mm}
+.plat div{background:var(--tint);border-radius:3mm;padding:2.6mm 3.6mm}
+.plat b{display:block;font-size:9.4pt;margin-bottom:1mm}
+.plat p{color:var(--body);font-size:8.1pt;line-height:1.38}
+.why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.6mm;margin-bottom:4.5mm}
+.why div{border:.3mm solid var(--hair);border-radius:3mm;padding:3mm 3.6mm}
+.why b{display:block;font-size:9.6pt;margin-bottom:1mm;letter-spacing:-.01em}
+.why p{color:var(--body);font-size:8pt;line-height:1.36}
+table{width:100%;border-collapse:collapse;font-size:8.2pt}
+td{padding:1.1mm 0;border-top:.3mm solid var(--hair);vertical-align:top}
+td:first-child{color:var(--body);width:40%;padding-right:3mm}
+td:last-child{font-weight:600}
+.founder{display:flex;gap:4mm;align-items:center;margin-top:3.5mm;background:var(--tint);border-radius:3mm;padding:3.6mm 4mm}
+.founder img{width:15mm;height:15mm;border-radius:50%;object-fit:cover}
+.founder b{display:block;font-size:9.6pt}
+.founder span{color:var(--body);font-size:8.3pt;line-height:1.38;display:block}
+.foot{background:var(--navy);color:#fff;padding:6mm 15mm;display:flex;justify-content:space-between;align-items:center;position:relative;margin-top:auto}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1.4mm;background:var(--bar)}
+.foot .c{display:flex;gap:9mm}
+.foot .c div span{display:block;font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ice);margin-bottom:.6mm;font-weight:600}
+.foot .c div b{font-size:10.4pt;letter-spacing:-.01em}
+.foot small{font-size:7.4pt;color:#9DAAC0;text-align:right;line-height:1.4}
+.pg{position:absolute;right:15mm;bottom:2mm;font-size:6.8pt;color:#8794AA}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="top">
+    <div class="row">
+      <img src="logo-white-sm.png" alt="ProAct Automation">
+      <div class="doc">Capability statement<b>2026</b></div>
+    </div>
+    <h1>One contractor from <span class="g">code to switchboard.</span></h1>
+    <p>ProAct Automation is an industrial electrical and automation company based on the Northern Gold Coast, and safety comes first on every job. We deliver licensed electrical work and PLC, HMI, SCADA and drives programming under one company, so plants deal with one accountable contractor instead of two. Our focus is food and beverage and FMCG production lines, plus wider manufacturing and process plants.</p>
+  </div>
+  <div class="content">
+    <div class="facts">
+      <div class="fact"><b>Licensed</b><span>QLD Electrical Contractor Licence 1513222</span></div>
+      <div class="fact"><b>Insured</b><span>$10M public and products liability (Chubb)</span></div>
+      <div class="fact safe"><b>Safety first</b><span>WHS policy, SWMS and test before touch on every job</span></div>
+      <div class="fact"><b>Service area</b><span>Gold Coast, Brisbane, SEQ and Northern NSW</span></div>
+    </div>
+
+    <h2>Core capabilities</h2>
+    <div class="svc">
+      <div><b>New installs and line projects</b><p>New lines, machine installs, line extensions and plant modifications: panels, code, installation and commissioning.</p></div>
+      <div><b>Control system upgrades</b><p>Obsolete PLCs, HMIs and drives migrated to current platforms, with existing code documented first and cutovers planned around shutdowns.</p></div>
+      <div><b>Commissioning</b><p>New, modified, imported and OEM machines. I/O and loop checks, functional and safety function testing, run-up on product.</p></div>
+      <div><b>SCADA and plant data</b><p>Ignition, FactoryTalk View and Citect. HMI screens operators can read, downtime and OEE reporting, alarms and historians.</p></div>
+      <div><b>Industrial electrical contracting</b><p>Switchboards, MCCs, motor control and VSD installs, machine wiring, field instrumentation, testing and certification.</p></div>
+      <div><b>Switchboard and control panel builds</b><p>PLC, machine and VSD panels, including stainless steel washdown panels, built, tested and programmed before site.</p></div>
+      <div><b>Machine safety systems</b><p>Safety PLCs and relays, light curtains, guard interlocks and e-stop circuits installed, programmed and tested.</p></div>
+      <div><b>Vision and inspection</b><p>Fill level, cap, label and date code checks tied into line control, with reject systems that confirm the reject.</p></div>
+      <div><b>Fault finding and breakdowns</b><p>Intermittent faults found at the cause. Breakdown callouts, with after-hours available (rates apply).</p></div>
+      <div><b>Automation parts supply</b><p>PLCs, HMIs, drives, I/O, sensors and safety gear, current and obsolete, with optional pre-programming before delivery.</p></div>
+      <div><b>Line optimisation</b><p>Faster changeovers, recipe handling, speed matching between machines and nuisance stops removed.</p></div>
+      <div><b>Electrical drawings</b><p>Schematics, panel layouts, single-line diagrams and as-built drawings for new and existing equipment.</p></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h2>Industries</h2>
+        <ul class="t">
+          <li>Food and beverage: filling, capping, labelling, date coding, inspection, packing and palletising</li>
+          <li>Beverage and dairy process, including CIP</li>
+          <li>FMCG and packaging lines</li>
+          <li>Wider manufacturing and process plants</li>
+          <li>Line equipment including Krones, Kosme, Tetra Pak, Alfa Laval and Sidel</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Typical work</h2>
+        <ul class="t">
+          <li>Planned projects and upgrades delivered around production and shutdown windows</li>
+          <li>Ongoing support for the lines you already run</li>
+          <li>Imported and OEM machines connected, tested and commissioned</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="c">
+      <div><span>Phone</span><b>0481 583 220</b></div>
+      <div><span>Email</span><b>info@proactautomation.com.au</b></div>
+      <div><span>Web</span><b>proactautomation.com.au</b></div>
+    </div>
+    <span class="pg">1 / 2</span>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="top slim">
+    <div class="row">
+      <img src="logo-white-sm.png" alt="ProAct Automation">
+      <div class="doc">Capability statement<b>Platforms, safety and company details</b></div>
+    </div>
+  </div>
+  <div class="content">
+    <h2>Platforms and equipment</h2>
+    <div class="plat">
+      <div><b>PLCs and controllers</b><p>Siemens S7-1200, S7-1500, S7-300/400 and S5 (TIA Portal, Step 7). Allen-Bradley ControlLogix, CompactLogix, PLC-5, SLC 500 (Studio 5000, RSLogix). Schneider Electric, Beckhoff TwinCAT, B&amp;R Automation Studio, Omron.</p></div>
+      <div><b>SCADA and HMI</b><p>Ignition by Inductive Automation (integrator certification in progress). FactoryTalk View SE/ME, Citect SCADA, Siemens WinCC Comfort and Unified, PanelView Plus.</p></div>
+      <div><b>Drives and motion</b><p>Danfoss VLT, Nidec Control Techniques, Allen-Bradley PowerFlex, Siemens SINAMICS, ABB, B&amp;R ACOPOS servo.</p></div>
+      <div><b>Safety, sensing and networks</b><p>Pilz, Siemens F-series and GuardLogix safety. SICK, ifm, Pepperl+Fuchs and Omron sensing. PROFINET, EtherNet/IP, Modbus TCP, AS-Interface, IO-Link.</p></div>
+    </div>
+
+    <div class="safety">
+      <h2>Safety comes first</h2>
+      <div class="st">No shutdown deadline or breakdown is worth someone getting hurt.</div>
+      <p class="sub">Our work puts us inside switchboards, around moving machinery and on live production floors. Safety is planned into every job before it starts, and anyone working for or with ProAct can stop a job they believe is unsafe.</p>
+      <div class="cols">
+        <ul class="t">
+          <li>Written WHS policy, and a SWMS prepared before any high-risk construction work</li>
+          <li>Isolate, lock, tag and test for dead: test before you touch, every time</li>
+          <li>Live work only where Queensland law allows it (testing, fault finding), with a risk assessment and safety observer where required</li>
+          <li>Electrical installation work tested and certified before it's energised</li>
+        </ul>
+        <ul class="t">
+          <li>Safety functions never bypassed without written site approval; tested and recorded at handover</li>
+          <li>Site inductions, permits, PPE and isolation procedures followed on every visit</li>
+          <li>GMP, hygiene and foreign body rules followed in food production areas</li>
+          <li>Incidents and near misses reported, investigated and learned from</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Why ProAct</h2>
+    <div class="why three">
+      <div><b>Nothing lost between trades</b><p>Electrical and code from one company, so faults don't bounce between an electrician and an integrator.</p></div>
+      <div><b>Built for food plants</b><p>Hygiene, changeovers, traceability and downtime, from years on high-speed FMCG lines.</p></div>
+      <div><b>Documented handover</b><p>As-built drawings, PLC, HMI and drive backups, and a written report for every visit.</p></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h2>Company details</h2>
+        <table>
+          <tr><td>Legal entity</td><td>ProAct Automation Pty Ltd ATF ProAct Trust</td></tr>
+          <tr><td>ABN</td><td>79 967 749 932</td></tr>
+          <tr><td>ACN</td><td>696 964 511</td></tr>
+          <tr><td>Electrical contractor licence</td><td>Queensland 1513222</td></tr>
+          <tr><td>Public and products liability</td><td>$10 million, Chubb. Certificate of currency on request</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Coverage</h2>
+        <table>
+          <tr><td>Based</td><td>Northern Gold Coast, QLD</td></tr>
+          <tr><td>Founder</td><td>Jackson Price, licensed electrician</td></tr>
+          <tr><td>Service area</td><td>Gold Coast, Brisbane, Logan, Ipswich, SEQ; automation work in Northern NSW</td></tr>
+          <tr><td>Hours</td><td>Mon&ndash;Fri 6am&ndash;4pm. After-hours breakdown callouts available (rates apply)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="c">
+      <div><span>Phone</span><b>0481 583 220</b></div>
+      <div><span>Email</span><b>info@proactautomation.com.au</b></div>
+      <div><span>Web</span><b>proactautomation.com.au</b></div>
+    </div>
+    <span class="pg">2 / 2</span>
+  </div>
+</section>
+</body></html>
