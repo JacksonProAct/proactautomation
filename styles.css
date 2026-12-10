@@ -653,3 +653,14 @@ html.menu-lock header.nav{position:fixed;left:0;right:0;top:0;}
   .enq-side .enq-or,.enq-side .reach,.enq-side .hours{order:3;}
   .enq-tips{display:none;}
 }
+/* safety & compliance page */
+.creds{display:grid;gap:0;border:1px solid var(--hair);border-radius:20px;background:#fff;overflow:hidden;}
+.cred{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:16px;padding:18px 24px;border-top:1px solid var(--hair);}
+.cred:first-child{border-top:0;}
+.cred dt{font-size:.88rem;font-weight:600;color:var(--body);}
+.cred dd{font-weight:600;color:var(--ink);}
+.cred dd .textlink{display:inline;font-weight:600;}
+@media (max-width:560px){.cred{grid-template-columns:1fr;gap:4px;}}
+.cap-card{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;border-radius:20px;background:var(--tint);border:1px solid var(--hair);}
+.cap-card b{display:block;font-size:1.08rem;margin-bottom:4px;}
+.cap-card span{display:block;color:var(--body);font-size:.93rem;max-width:36ch;}
