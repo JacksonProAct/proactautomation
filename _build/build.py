@@ -526,7 +526,7 @@ page('/platforms/', 'Platforms | Siemens, Allen-Bradley, Schneider, Ignition &am
 # ---------------------------------------------------------------- CONTACT
 # ---------------------------------------------------------------- ENQUIRY PAGES
 # Per-service request forms (n8n 'ProAct - Website - Enquiry Forms'): each submission becomes a ServiceM8 quote job with photos attached.
-N8N_FORM = 'https://proactautomation.app.n8n.cloud/form/'
+N8N_FORM = 'https://n8n.proactautomation.com.au/form/'
 FORMS = {'parts': N8N_FORM + 'proact-parts-quote', 'project': N8N_FORM + 'proact-project-enquiry',
          'support': N8N_FORM + 'proact-breakdown-support', 'electrical': N8N_FORM + 'proact-electrical-work'}
 ENQ = [
@@ -554,7 +554,7 @@ ENQ = [
 ENQ_URL = {k: '/contact/%s/' % k for k, *_ in ENQ}
 
 
-FORM_ENDPOINT = 'https://proactautomation.app.n8n.cloud/webhook/proact-website-enquiry'
+FORM_ENDPOINT = 'https://n8n.proactautomation.com.au/webhook/proact-website-enquiry'
 ENQ_TYPE = {'parts': 'Parts quote', 'project': 'Project enquiry', 'support': 'Breakdown / support', 'electrical': 'Electrical work'}
 
 
