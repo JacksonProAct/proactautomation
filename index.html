@@ -215,10 +215,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" as="image" href="/proact-logo-240.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=8ef1629b">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=39db8aa9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -251,7 +249,7 @@
 <!-- HERO -->
 <section class="hero dark" id="top">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="kicker reveal">Industrial automation and licensed electrical</span>
       <h1 class="reveal d1">One contractor from code to <span class="g">switchboard.</span></h1>
       <p class="lead reveal d2">PLC, SCADA and drives programming <strong>plus</strong> licensed industrial electrical, for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW. Strongest in food and beverage.</p>
@@ -259,36 +257,27 @@
         <a href="/contact/" class="btn">Get a quote <span class="arr">&rarr;</span></a>
         <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
       </div>
-      <div class="hero-meta reveal d3">
-        <span><svg><use href="#i-check"/></svg>QLD Electrical Contractor 1513222</span>
-        <span><svg><use href="#i-check"/></svg>$10M public liability</span>
-        <span><svg><use href="#i-check"/></svg>After-hours breakdowns available</span>
-      </div>
     </div>
 
-    <div class="hpanel reveal d2">
-      <div class="hp-top"><b>What we deliver</b><span>Electrical and automation, start to finish</span></div>
-      <a href="/services/#new-builds" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></i><div><b>New installs &amp; projects</b><span>New lines, machine installs, extensions and modifications</span></div><em>&rarr;</em></a>
-      <a href="/services/#plc-upgrades" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M19 9h4M19 15h4M1 9h4M1 15h4"/></svg></i><div><b>Control system upgrades</b><span>Obsolete PLCs, HMIs and drives onto current platforms</span></div><em>&rarr;</em></a>
-      <a href="/services/#commissioning" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8z"/></svg></i><div><b>Commissioning</b><span>New, modified and imported machines, started up properly</span></div><em>&rarr;</em></a>
-      <a href="/services/#scada" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></svg></i><div><b>SCADA &amp; plant data</b><span>Ignition, FactoryTalk and Citect, downtime and OEE</span></div><em>&rarr;</em></a>
-      <a href="/services/#industrial-electrical" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h4M7 10h4M15 6v4M7 14h10M7 18h10"/></svg></i><div><b>Industrial electrical</b><span>Switchboards, MCCs, VSDs and machine wiring</span></div><em>&rarr;</em></a>
-      <a href="/parts/" class="hp-row"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></i><div><b>Parts supply</b><span>Any part, current or obsolete, quoted fast, can be pre-programmed for your application</span></div><em>&rarr;</em></a>
-      <a href="/food-beverage/" class="hp-foot"><span>See an interactive bottling line on our food and beverage page</span><em>&rarr;</em></a>
-    </div>
+    <figure class="plate reveal d2" aria-label="ProAct Automation company details">
+      <i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <div class="plate-top">
+        <img src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
+        <span>Electrical &amp; automation<br>contractor</span>
+      </div>
+      <dl class="plate-rows">
+        <div><dt>QLD electrical contractor</dt><dd>Lic. 1513222</dd></div>
+        <div><dt>Public liability</dt><dd>$10M</dd></div>
+        <div><dt>Platforms</dt><dd>Siemens, Rockwell, Schneider, Beckhoff, B&amp;R</dd></div>
+        <div><dt>Service area</dt><dd>Gold Coast, Brisbane, SEQ, Northern NSW</dd></div>
+        <div><dt>Hours</dt><dd>Mon&ndash;Fri 6am&ndash;4pm</dd></div>
+        <div><dt>Breakdowns</dt><dd>After-hours available</dd></div>
+      </dl>
+      <figcaption>ABN 79 967 749 932</figcaption>
+    </figure>
   </div>
 </section>
-<!-- TRUST BAR -->
-<div class="trust">
-  <div class="wrap trust-grid">
-    <div class="trust-item"><b>Licensed electrical contractor</b><span>QLD licence 1513222</span></div>
-    <div class="trust-item"><b>One contractor, two trades</b><span>Electrical and automation together</span></div>
-    <div class="trust-item"><b>Multi-platform</b><span>Siemens, Rockwell, Schneider, Beckhoff, B&amp;R</span></div>
-    <div class="trust-item"><b>$10M public liability</b><span>Public and products liability cover</span></div>
-    <div class="trust-item"><b>Service area</b><span>Gold Coast, Brisbane, SEQ and Northern NSW</span></div>
-  </div>
-</div>
-<!-- SERVICES (compact, home) -->
+<!-- SERVICES (index, home) -->
 <section class="tinted" id="services">
   <div class="wrap">
     <div class="head">
@@ -298,16 +287,16 @@
       </div>
       <p class="lead reveal d2">From new lines and major upgrades to support on the lines you already run. Pick a service for the detail. <a class="textlink" href="/services/">See every service &rarr;</a></p>
     </div>
-    <div class="svc-grid four">
-      <a class="svc tile reveal" href="/services/#new-builds"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>New installs &amp; projects</h3><p>New lines, machine installs, extensions and modifications.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d1" href="/services/#plc-upgrades"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M19 9h4M19 15h4M1 9h4M1 15h4"/></svg></div><h3>Control system upgrades</h3><p>Obsolete PLCs, HMIs and drives moved to current hardware.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d2" href="/services/#commissioning"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8z"/></svg></div><h3>Commissioning</h3><p>New, modified and imported machines started up properly.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d3" href="/services/#scada"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></svg></div><h3>SCADA &amp; data</h3><p>Ignition, FactoryTalk and Citect, with downtime you can see.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal" href="/services/control-panels/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h3M13 10h3M8 14h3M13 14h3M8 18h8"/></svg></div><h3>Control panel builds</h3><p>Built, tested and programmed before they reach site.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d1" href="/services/#industrial-electrical"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h4M7 10h4M15 6v4M7 14h10M7 18h10"/></svg></div><h3>Industrial electrical</h3><p>Switchboards, MCCs, VSDs and machine wiring. Licence 1513222.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d2" href="/services/machine-safety/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Machine safety</h3><p>Safety PLCs, interlocks, light curtains and e-stops.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-      <a class="svc tile reveal d3" href="/parts/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Parts supply</h3><p>Any part, current or obsolete, quoted fast.</p><span class="tgo" aria-hidden="true">&rarr;</span></a>
-    </div>
+    <ol class="idx">
+      <li class="reveal"><a href="/services/#new-builds"><span class="n">01</span><b>New installs &amp; projects</b><span class="d">New lines, machine installs, extensions and modifications.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/#plc-upgrades"><span class="n">02</span><b>Control system upgrades</b><span class="d">Obsolete PLCs, HMIs and drives moved to current hardware.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/#commissioning"><span class="n">03</span><b>Commissioning</b><span class="d">New, modified and imported machines started up properly.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/#scada"><span class="n">04</span><b>SCADA &amp; data</b><span class="d">Ignition, FactoryTalk and Citect, with downtime you can see.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/control-panels/"><span class="n">05</span><b>Control panel builds</b><span class="d">Built, tested and programmed before they reach site.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/#industrial-electrical"><span class="n">06</span><b>Industrial electrical</b><span class="d">Switchboards, MCCs, VSDs and machine wiring. Licence 1513222.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/services/machine-safety/"><span class="n">07</span><b>Machine safety</b><span class="d">Safety PLCs, interlocks, light curtains and e-stops.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+      <li class="reveal"><a href="/parts/"><span class="n">08</span><b>Parts supply</b><span class="d">Any part, current or obsolete, quoted fast. Pre-programmed if you want.</span><span class="ar" aria-hidden="true">&rarr;</span></a></li>
+    </ol>
     <div class="callout reveal">
       <div><b>Line down?</b><span>Monday to Friday, 6am to 4pm. After-hours breakdown callouts available (rates apply).</span></div>
       <a href="tel:+61481583220"><svg><use href="#i-phone"/></svg>0481 583 220</a>
@@ -380,11 +369,12 @@
 </section>
 <!-- STATEMENT -->
 <section class="dark statement">
-  <div class="wrap">
+  <div class="wrap st-grid"><div>
     <span class="kicker reveal">The first call to make</span>
     <p class="reveal d1">Don&rsquo;t know who to call? <span class="g">Call us. We&rsquo;ll figure it out.</span></p>
     <p class="st-sub reveal d2">A new line, a tricky upgrade, an old machine with no drawings or a fault nobody can pin down. Big project or small, if it can be specified, it can be engineered.</p>
-    <div class="actions reveal d3"><a href="tel:+61481583220" class="btn btn-white">Call 0481 583 220 <span class="arr">&rarr;</span></a><a href="/contact/" class="btn btn-ghost">Send us the details</a></div>
+    <div class="actions reveal d3"><a href="tel:+61481583220" class="btn btn-white">Call 0481 583 220 <span class="arr">&rarr;</span></a><a href="/contact/" class="btn btn-ghost">Send us the details</a></div></div>
+    <ol class="st-steps reveal d2"><li><b>Call or send the details</b><span>Photos, drawings or a part number help us move fast.</span></li><li><b>We look at it properly</b><span>A free site assessment, so we see the job first-hand.</span></li><li><b>You get a clear quote</b><span>Scope, assumptions and timing in writing, before any work starts.</span></li></ol>
   </div>
 </section>
 
@@ -424,7 +414,8 @@
   <a class="quote" href="/contact/">Request a quote</a>
 </div>
 
-<script src="/site.js?v=b5444811" defer></script>
+<script src="/motion.min.js?v=3b23cada" defer></script>
+<script src="/site.js?v=fdff00d7" defer></script>
 <script src="/sphere.js?v=d2d1bd9c" defer></script>
 </body>
 </html>
