@@ -118,6 +118,15 @@
   runBtn.addEventListener('click',function(){setRun(!running);});
   el('simSpeed').addEventListener('input',function(e){v=+e.target.value; sBpm.textContent=Math.round(v/SP*60);});
   document.querySelectorAll('#sim [data-fault]').forEach(function(btn){btn.addEventListener('click',function(){queued=btn.getAttribute('data-fault'); if(!running) setRun(true); setAlarm('Fault queued: '+NAMES[queued].toLowerCase()+' on the next bottle','warn');});});
+  // keyboard: S stops/starts the line, 1-4 inject a fault (only while focus is inside the panel)
+  var simEl=el('sim'), FK=['fill','cap','label','code'];
+  if(simEl){ if(!simEl.hasAttribute('tabindex')) simEl.setAttribute('tabindex','0');
+    simEl.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey) return;
+      var k=e.key.toLowerCase();
+      if(k==='s'){ e.preventDefault(); runBtn.click(); }
+      else if(k>='1'&&k<='4'){ e.preventDefault(); var b=simEl.querySelector('[data-fault="'+FK[+k-1]+'"]'); if(b){ b.click(); b.classList.add('kp'); setTimeout(function(){b.classList.remove('kp');},160);} }
+    });
+  }
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cv);
   var r0=running; running=true; for(var s=0;s<200;s++) step(1/30); running=r0;
   good=0; rej=0; sGood.textContent=0; sRej.textContent=0; tag=null; setRun(running);

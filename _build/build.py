@@ -170,11 +170,11 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noind
 <script type="application/ld+json">
 {ld}
 </script>
-<meta name="theme-color" content="#0B111E">
+<meta name="theme-color" content="#0A0E15">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" as="image" href="/proact-logo-240.webp" type="image/webp">
+<link rel="preload" as="image" href="/proact-logo-white-240.webp" type="image/webp">
 <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
