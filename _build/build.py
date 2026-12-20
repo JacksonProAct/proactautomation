@@ -170,14 +170,14 @@ def page(path, title, desc, body, schema_extra=(), scripts=(), crumb=None, noind
 <script type="application/ld+json">
 {ld}
 </script>
-<meta name="theme-color" content="#0B111E">
+<meta name="theme-color" content="#0A0E15">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" as="image" href="/proact-logo-240.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/proact-logo-white-240.webp" type="image/webp">
+<link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -230,6 +230,8 @@ CTA = '''<section class="cta-band">
 '''
 
 # ---------------------------------------------------------------- HOME
+SIM = part('sim')
+
 home_services = part('services').replace('From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code.</p>',
     'From new lines and major upgrades to support on the lines you already run, with one contractor across the electrical and the code. <a class="textlink" href="/services/">See every service &rarr;</a></p>')
 fb = part('fb')
@@ -253,8 +255,8 @@ founder_strip = '''<section class="founder-strip">
 '''
 page('/', 'ProAct Automation | Industrial Electrical &amp; PLC Automation, Gold Coast &amp; Brisbane',
      'One contractor for licensed industrial electrical and PLC, SCADA and drives programming. Food and beverage specialists. Gold Coast, Brisbane, SEQ and Northern NSW. Call 0481 583 220.',
-     part('hero') + part('trust') + part('services-home') + part('why') + part('brands-sphere') + founder_strip + part('statement'),
-     scripts=('/sphere.js',),
+     part('hero').replace('<!--SIM-->', SIM) + part('services-home') + part('why') + part('trust') + part('brands-sphere') + founder_strip + part('statement'),
+     scripts=('/sphere.js', '/line-demo.js'),
      schema_extra=[{"@type": "Service", "name": n, "url": SITE + "/services/#" + k, "provider": {"@id": SITE + "/#business"}} for k, n in SERVICES],
      )
 
@@ -330,7 +332,7 @@ fb_page = phero('Food &amp; beverage', 'Automation and electrical for', 'food an
                 'Years on high-speed FMCG lines. Filling, capping, labelling, date coding, inspection, packing and palletising, plus the process and CIP side upstream.', 'Food &amp; beverage')
 fb_body = fb.replace('<h2 class="h2 reveal d1">Food and beverage <span class="g">production.</span></h2>', '<h2 class="h2 reveal d1">The whole line, <span class="g">end to end.</span></h2>')
 fb_body = fb_body.replace('<span class="kicker reveal">Where we\'re strongest</span>', '<span class="kicker reveal">Where we&rsquo;re strongest</span>')
-fb_page += part('linedemo') + fb_body + '''<section>
+fb_page += part('linedemo').replace('<!--SIM-->', SIM) + fb_body + '''<section>
   <div class="wrap">
     <div class="head">
       <div>
