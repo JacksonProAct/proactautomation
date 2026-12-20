@@ -215,8 +215,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" as="image" href="/proact-logo-240.webp" type="image/webp">
-<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=39db8aa9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=0a17d549">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -249,7 +251,7 @@
 <!-- HERO -->
 <section class="hero dark" id="top">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
+    <div>
       <span class="kicker reveal">Industrial automation and licensed electrical</span>
       <h1 class="reveal d1">One contractor from code to <span class="g">switchboard.</span></h1>
       <p class="lead reveal d2">PLC, SCADA and drives programming <strong>plus</strong> licensed industrial electrical, for production plants across the Gold Coast, Brisbane, South East Queensland and Northern NSW. Strongest in food and beverage.</p>
@@ -257,24 +259,43 @@
         <a href="/contact/" class="btn">Get a quote <span class="arr">&rarr;</span></a>
         <a href="tel:+61481583220" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>0481 583 220</a>
       </div>
+      <ul class="wins reveal d3">
+        <li><b>One call, both trades</b><span>Electrical and code from one contractor. No chasing two companies.</span></li>
+        <li><b>Shorter shutdowns</b><span>Nobody on site waiting for the other trade to turn up.</span></li>
+        <li><b>Handover you can trust</b><span>Drawings, code and backups that match what&rsquo;s in the field.</span></li>
+      </ul>
     </div>
 
-    <figure class="plate reveal d2" aria-label="ProAct Automation company details">
-      <i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
-      <div class="plate-top">
-        <img src="/proact-logo-240.webp" alt="ProAct Automation" width="240" height="144">
-        <span>Electrical &amp; automation<br>contractor</span>
+    <div class="hero-demo">
+    <div class="sim reveal d2" id="sim">
+      <div class="sim-top">
+        <div><b>Line 2 &middot; Bottling</b><span>Interactive demo. Try a fault.</span></div>
+        <span class="state" id="simState"><i class="dot"></i>Running</span>
       </div>
-      <dl class="plate-rows">
-        <div><dt>QLD electrical contractor</dt><dd>Lic. 1513222</dd></div>
-        <div><dt>Public liability</dt><dd>$10M</dd></div>
-        <div><dt>Platforms</dt><dd>Siemens, Rockwell, Schneider, Beckhoff, B&amp;R</dd></div>
-        <div><dt>Service area</dt><dd>Gold Coast, Brisbane, SEQ, Northern NSW</dd></div>
-        <div><dt>Hours</dt><dd>Mon&ndash;Fri 6am&ndash;4pm</dd></div>
-        <div><dt>Breakdowns</dt><dd>After-hours available</dd></div>
-      </dl>
-      <figcaption>ABN 79 967 749 932</figcaption>
-    </figure>
+      <canvas id="simCanvas" width="560" height="300" role="img" aria-label="Animated bottling line: bottles are filled, capped, labelled, date coded, checked by a vision camera, and faulty bottles are rejected into a bin."></canvas>
+      <div class="hmi">
+        <div class="stats">
+          <div><small>Good</small><b id="sGood">0</b></div>
+          <div><small>Rejected</small><b id="sRej">0</b></div>
+          <div><small>Speed</small><b id="sBpm">0</b><em>bpm</em></div>
+        </div>
+        <div class="alarm" id="simAlarm" aria-live="polite">All stations OK</div>
+        <div class="ctrls">
+          <button type="button" class="hbtn run" id="simRun">Stop line</button>
+          <label class="speed">Speed<input type="range" id="simSpeed" min="60" max="260" value="140" aria-label="Line speed"></label>
+        </div>
+        <div class="faults">
+          <span>Inject fault:</span>
+          <button type="button" class="hbtn" data-fault="fill">Low fill</button>
+          <button type="button" class="hbtn" data-fault="cap">Missing cap</button>
+          <button type="button" class="hbtn" data-fault="label">No label</button>
+          <button type="button" class="hbtn" data-fault="code">No date code</button>
+        </div>
+      </div>
+    </div>
+
+      <p class="sim-cap reveal d3">A bottling line like the ones we install, upgrade and support. Change the speed or inject a fault. <a href="/food-beverage/">Food &amp; beverage work &rarr;</a></p>
+    </div>
   </div>
 </section>
 <!-- SERVICES (index, home) -->
@@ -341,6 +362,16 @@
 
   </div>
 </section>
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><b>Licensed electrical contractor</b><span>QLD licence 1513222</span></div>
+    <div class="trust-item"><b>Mon&ndash;Fri 6am&ndash;4pm</b><span>After-hours breakdown callouts available</span></div>
+    <div class="trust-item"><b>Multi-platform</b><span>Siemens, Rockwell, Schneider, Beckhoff, B&amp;R</span></div>
+    <div class="trust-item"><b>$10M public liability</b><span>Public and products liability cover</span></div>
+    <div class="trust-item"><b>Service area</b><span>Gold Coast, Brisbane, SEQ and Northern NSW</span></div>
+  </div>
+</div>
 <!-- BRAND SPHERE (home) -->
 <section id="platforms" class="brands">
   <div class="wrap brands-grid">
@@ -369,12 +400,11 @@
 </section>
 <!-- STATEMENT -->
 <section class="dark statement">
-  <div class="wrap st-grid"><div>
+  <div class="wrap">
     <span class="kicker reveal">The first call to make</span>
     <p class="reveal d1">Don&rsquo;t know who to call? <span class="g">Call us. We&rsquo;ll figure it out.</span></p>
     <p class="st-sub reveal d2">A new line, a tricky upgrade, an old machine with no drawings or a fault nobody can pin down. Big project or small, if it can be specified, it can be engineered.</p>
-    <div class="actions reveal d3"><a href="tel:+61481583220" class="btn btn-white">Call 0481 583 220 <span class="arr">&rarr;</span></a><a href="/contact/" class="btn btn-ghost">Send us the details</a></div></div>
-    <ol class="st-steps reveal d2"><li><b>Call or send the details</b><span>Photos, drawings or a part number help us move fast.</span></li><li><b>We look at it properly</b><span>A free site assessment, so we see the job first-hand.</span></li><li><b>You get a clear quote</b><span>Scope, assumptions and timing in writing, before any work starts.</span></li></ol>
+    <div class="actions reveal d3"><a href="tel:+61481583220" class="btn btn-white">Call 0481 583 220 <span class="arr">&rarr;</span></a><a href="/contact/" class="btn btn-ghost">Send us the details</a></div>
   </div>
 </section>
 
@@ -414,8 +444,8 @@
   <a class="quote" href="/contact/">Request a quote</a>
 </div>
 
-<script src="/motion.min.js?v=3b23cada" defer></script>
-<script src="/site.js?v=fdff00d7" defer></script>
+<script src="/site.js?v=b5444811" defer></script>
 <script src="/sphere.js?v=d2d1bd9c" defer></script>
+<script src="/line-demo.js?v=7cf652e3" defer></script>
 </body>
 </html>
